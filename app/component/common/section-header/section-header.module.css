@@ -1,0 +1,49 @@
+.header_wrapper {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 3.2rem;
+  margin-bottom: 3.2rem;
+}
+
+.header_content {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  max-width: 68rem;
+  gap: 1.2rem;
+
+  & h2 {
+    color: #0f172a;
+    font-size: clamp(2.2rem, 3.5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  & p {
+    color: #64748b;
+    font-size: 1.6rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .header_wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-bottom: 2.8rem;
+  }
+
+  .header_content h2 {
+    font-size: 2.2rem;
+  }
+
+  .header_content p {
+    font-size: 1.4rem;
+  }
+}

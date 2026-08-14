@@ -1,0 +1,230 @@
+import type { ProjectCategoryTab, ProjectItem } from '~/types/project';
+
+export const PROJECT_CATEGORY_TAB: ProjectCategoryTab[] = [
+  { id: 'all', label: 'Все', value: 'all' },
+  { id: 'roads', label: 'Дороги', value: 'roads' },
+  { id: 'bridges', label: 'Мосты', value: 'bridges' },
+  { id: 'buildings', label: 'Здания', value: 'buildings' },
+  { id: 'industry', label: 'Промышленность', value: 'industry' },
+];
+
+export const PROJECT_DATA: ProjectItem[] = [
+  {
+    id: 1,
+    slug: 'podezdnaya-doroga-rogun',
+    category: 'roads',
+    categoryLabel: 'Дороги',
+    year: 2023,
+    client: 'ОАО «Рогунская ГЭС»',
+    title: 'Подъездная дорога к ГЭС Рогун',
+    location: 'г. Рогун, Таджикистан',
+    fullDescription:
+      'Инженерные изыскания для проектирования 12 км подъездной автомобильной дороги в условиях сложного рельефа Вахшского хребта. Выполнен полный цикл геологических, геодезических и инженерно-экологических работ.',
+    imageUrl: '/images/main-image-project-1.webp',
+    images: [
+      '/images/projects/rogun/image-1.webp',
+      '/images/projects/rogun/image-2.webp',
+      '/images/projects/rogun/image-3.webp',
+      '/images/projects/rogun/image-4.webp',
+    ],
+    status: 'completed',
+    statusLabel: 'Завершён',
+    workScope: [
+      'Бурение 48 скважин глубиной до 35 м',
+      'Статическое зондирование CPT — 24 точки',
+      'Оценка сейсмической устойчивости склонов',
+      'Топографическая съёмка 1:500 — 1.4 км²',
+      'Лабораторные испытания 320 образцов грунта',
+    ],
+    geologicalSection: [
+      {
+        id: 1,
+        layer: 'Почвенный слой',
+        depth: '0 – 0.4 м',
+        soilType: 'Суглинок мягкопластичный',
+      },
+      {
+        id: 2,
+        layer: 'Делювий',
+        depth: '0.4 – 4.2 м',
+        soilType: 'Суглинок тугопластичный',
+      },
+      {
+        id: 3,
+        layer: 'Элювий',
+        depth: '0.4 – 4.2 м',
+        soilType: 'Песок плотный с включениями',
+      },
+      {
+        id: 4,
+        layer: 'Коренная порода',
+        depth: '18.0 – 35.0 м',
+        soilType: 'Известняк трещиноватый',
+      },
+    ],
+  },
+  {
+    id: 2,
+    slug: 'most-cherez-reku-vakhsh',
+    category: 'bridges',
+    categoryLabel: 'Мосты',
+    year: 2024,
+    client: 'Министерство транспорта РТ',
+    title: 'Мост через реку Вахш',
+    location: 'р. Вахш, Хатлонская область',
+    fullDescription:
+      'Инженерно-геологические изыскания под строительство вантового моста длиной 540 м. Особое внимание — исследованию русловых процессов и несущей способности свайных фундаментов в обводнённых грунтах.',
+    imageUrl: '/images/main-image-project-2.webp',
+    images: [
+      '/images/projects/vahsh/image-1.webp',
+      '/images/projects/vahsh/image-2.webp',
+      '/images/projects/vahsh/image-3.webp',
+      '/images/projects/vahsh/image-4.webp',
+    ],
+    status: 'in_progress',
+    statusLabel: 'В работе',
+    workScope: [
+      'Бурение 48 скважин глубиной до 35 м',
+      'Статическое зондирование CPT — 24 точки',
+      'Оценка сейсмической устойчивости склонов',
+      'Топографическая съёмка 1:500 — 1.4 км²',
+      'Лабораторные испытания 320 образцов грунта',
+    ],
+    geologicalSection: [
+      {
+        id: 1,
+        layer: 'Почвенный слой',
+        depth: '0 – 0.4 м',
+        soilType: 'Суглинок мягкопластичный',
+      },
+      {
+        id: 2,
+        layer: 'Делювий',
+        depth: '0.4 – 4.2 м',
+        soilType: 'Суглинок тугопластичный',
+      },
+      {
+        id: 3,
+        layer: 'Элювий',
+        depth: '0.4 – 4.2 м',
+        soilType: 'Песок плотный с включениями',
+      },
+      {
+        id: 4,
+        layer: 'Коренная порода',
+        depth: '18.0 – 35.0 м',
+        soilType: 'Известняк трещиноватый',
+      },
+    ],
+  },
+  {
+    id: 3,
+    slug: 'biznes-tsentr-dushanbe-tauer',
+    category: 'buildings',
+    categoryLabel: 'Здания',
+    year: 2022,
+    client: 'ООО «Somon Construction»',
+    title: 'Бизнес-центр «Душанбе Тауэр»',
+    location: 'г. Душанбе, пр. Рудаки',
+    fullDescription:
+      'Комплексные изыскания для 22-этажного административного здания. Исследования включали оценку сейсмичности площадки и определение параметров свайного фундамента на статическое зондирование.',
+    imageUrl: '/images/main-image-project-3.webp',
+    images: [
+      '/images/projects/tower/image-1.webp',
+      '/images/projects/tower/image-2.webp',
+      '/images/projects/tower/image-3.webp',
+      '/images/projects/tower/image-4.webp',
+    ],
+    status: 'completed',
+    statusLabel: 'Завершён',
+    workScope: [
+      'Бурение 48 скважин глубиной до 35 м',
+      'Статическое зондирование CPT — 24 точки',
+      'Оценка сейсмической устойчивости склонов',
+      'Топографическая съёмка 1:500 — 1.4 км²',
+      'Лабораторные испытания 320 образцов грунта',
+    ],
+    geologicalSection: [
+      {
+        id: 1,
+        layer: 'Почвенный слой',
+        depth: '0 – 0.4 м',
+        soilType: 'Суглинок мягкопластичный',
+      },
+      {
+        id: 2,
+        layer: 'Делювий',
+        depth: '0.4 – 4.2 м',
+        soilType: 'Суглинок тугопластичный',
+      },
+      {
+        id: 3,
+        layer: 'Элювий',
+        depth: '0.4 – 4.2 м',
+        soilType: 'Песок плотный с включениями',
+      },
+      {
+        id: 4,
+        layer: 'Коренная порода',
+        depth: '18.0 – 35.0 м',
+        soilType: 'Известняк трещиноватый',
+      },
+    ],
+  },
+  {
+    id: 4,
+    slug: 'industrialnaya-zona-yavan',
+    category: 'industry',
+    categoryLabel: 'Промышленность',
+    year: 2023,
+    client: 'ГК «Яван Индустриал»',
+    title: 'Индустриальная зона «Яван»',
+    location: 'Яванский район, Таджикистан',
+    fullDescription:
+      'Инженерные изыскания под размещение промышленного комплекса общей площадью 64 Га. Выполнены изыскания для объектов IV уровня ответственности с учётом воздействия технологических нагрузок.',
+    imageUrl: '/images/main-image-project-4.webp',
+    status: 'completed',
+    images: [
+      '/images/projects/yavan/image-1.webp',
+      '/images/projects/yavan/image-2.webp',
+      '/images/projects/yavan/image-3.webp',
+      '/images/projects/yavan/image-4.webp',
+    ],
+    statusLabel: 'Завершён',
+    workScope: [
+      'Бурение 48 скважин глубиной до 35 м',
+      'Статическое зондирование CPT — 24 точки',
+      'Оценка сейсмической устойчивости склонов',
+      'Топографическая съёмка 1:500 — 1.4 км²',
+      'Лабораторные испытания 320 образцов грунта',
+    ],
+    geologicalSection: [
+      {
+        id: 1,
+        layer: 'Почвенный слой',
+        depth: '0 – 0.4 м',
+        soilType: 'Суглинок мягкопластичный',
+      },
+      {
+        id: 2,
+        layer: 'Делювий',
+        depth: '0.4 – 4.2 м',
+        soilType: 'Суглинок тугопластичный',
+      },
+      {
+        id: 3,
+        layer: 'Элювий',
+        depth: '0.4 – 4.2 м',
+        soilType: 'Песок плотный с включениями',
+      },
+      {
+        id: 4,
+        layer: 'Коренная порода',
+        depth: '18.0 – 35.0 м',
+        soilType: 'Известняк трещиноватый',
+      },
+    ],
+  },
+];
+
+export default PROJECT_DATA;

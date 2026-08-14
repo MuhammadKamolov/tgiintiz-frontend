@@ -1,0 +1,67 @@
+.logo {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5em;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  .icon {
+    flex-shrink: 0;
+  }
+}
+
+.textBlock {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  line-height: 1.1;
+
+  .title {
+    color: var(--slate-dark);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.025em;
+    white-space: nowrap;
+  }
+
+  .accent {
+    color: var(--orange);
+  }
+
+  .subtitle {
+    color: var(--slate-blue);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin-top: 0.25em;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .logo .icon {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+
+  .textBlock .title {
+    font-size: 1.5rem;
+  }
+
+  .textBlock .subtitle {
+    font-size: 0.75rem;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .textBlock .title {
+    font-size: 1.3rem;
+  }
+
+}

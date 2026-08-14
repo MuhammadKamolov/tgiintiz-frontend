@@ -1,0 +1,102 @@
+.section {
+  padding-block: var(--section-padding);
+  background-color: #ffffff;
+  border-top: 0.1rem solid #f1f5f9;
+}
+
+.timeline_grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 4rem;
+  padding-top: 3.2rem;
+}
+
+.timeline_item {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding-right: 2.4rem;
+
+  &:first-child {
+    padding-left: 0;
+  }
+
+  &:not(:first-child) {
+    padding-left: 2.4rem;
+    border-left: 0.1rem solid #f1f5f9;
+  }
+}
+
+.year_tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #0284c7;
+  letter-spacing: 0.03em;
+}
+
+.calendar_icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  stroke: currentColor;
+}
+
+.item_title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0f172a;
+  margin: 0;
+}
+
+.item_desc {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: #64748b;
+  margin: 0;
+}
+
+@media screen and (max-width: 1024px) {
+  .timeline_grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3.2rem 0;
+  }
+
+  .timeline_item {
+    padding-right: 2rem;
+
+    &:nth-child(2n) {
+      border-left: 0.1rem solid #f1f5f9;
+      padding-left: 2rem;
+    }
+
+    &:nth-child(2n + 1) {
+      border-left: none;
+      padding-left: 0;
+    }
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .timeline_grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-top: 2.4rem;
+  }
+
+  .timeline_item {
+    padding: 0 !important;
+    border-left: none !important;
+    border-bottom: 0.1rem solid #f1f5f9;
+    padding-bottom: 2rem !important;
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0 !important;
+    }
+  }
+}

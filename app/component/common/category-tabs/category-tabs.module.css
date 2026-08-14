@@ -1,0 +1,45 @@
+.tabs_wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 3.2rem;
+  margin-bottom: 4rem;
+  flex-wrap: wrap;
+}
+
+.tab_btn {
+  padding: 1rem 2rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #64748b;
+  background-color: #ffffff;
+  border: 0.1rem solid #e2e8f0;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+
+  &.active {
+    color: #ffffff;
+    background-color: var(--orange, #ea580c);
+    border-color: var(--orange, #ea580c);
+    box-shadow: 0 0.4rem 1.2rem rgba(234, 88, 12, 0.25);
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .tabs_wrapper {
+    gap: 0.8rem;
+    margin-top: 2.4rem;
+    margin-bottom: 2.8rem;
+  }
+
+  .tab_btn {
+    padding: 0.8rem 1.4rem;
+    font-size: 1.3rem;
+  }
+}

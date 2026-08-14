@@ -1,0 +1,113 @@
+.section {
+  padding-block: var(--section-padding);
+  background-color: #f8fafc;
+}
+
+.card_wrapper {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  align-items: center;
+  background-color: #0f172a;
+  border-radius: 1.6rem;
+  padding: 4.8rem;
+  box-sizing: border-box;
+}
+
+.left_content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  & :global(h2) {
+    color: #ffffff !important;
+  }
+
+  & :global(p) {
+    color: #94a3b8 !important;
+  }
+}
+
+.about_link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 3.2rem;
+  padding: 1.2rem 2.4rem;
+  background-color: var(--orange, #ea580c);
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0.6rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 0.4rem 1.2rem rgba(234, 88, 12, 0.25);
+
+  &:hover {
+    background-color: #c2410c;
+    transform: translateY(-0.2rem);
+    box-shadow: 0 0.6rem 1.6rem rgba(234, 88, 12, 0.35);
+  }
+}
+
+.arrow {
+  font-size: 1.4rem;
+}
+
+.certificates_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.1rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 0.1rem solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.2rem;
+  overflow: hidden;
+}
+
+.grid_item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #0f172a;
+  padding: 3.2rem 2.4rem;
+  box-sizing: border-box;
+}
+
+.code {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #38bdf8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.8rem;
+}
+
+.title {
+  font-size: 1.4rem;
+  line-height: 1.4;
+  color: #e2e8f0;
+  margin: 0;
+}
+
+@media screen and (max-width: 1024px) {
+  .card_wrapper {
+    grid-template-columns: 1fr;
+    gap: 3.2rem;
+    padding: 3.2rem 2.4rem;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .certificates_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid_item {
+    padding: 2rem 1.6rem;
+  }
+
+  .about_link {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,15 +1,88 @@
-@import "tailwindcss";
+:root {
+  --orange: #ea580c;
+  --slate-dark: #0f172a;
+  --slate-blue: #64748b;
 
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --section-padding: 8rem;
 }
 
-html,
-body {
-  @apply bg-white dark:bg-gray-950;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
+html {
+  font-size: 62.5%;
+  overflow-x: hidden;
+}
+
+body {
+  display: grid;
+  min-height: 100vh;
+  grid-template-areas:
+    'header'
+    'main'
+    'footer';
+  grid-template-rows: max-content 1fr max-content;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  background-color: #ffffff;
+}
+
+h1,
+h2,
+h3,
+.font_heading {
+  font-family: var(--font-heading);
+}
+
+small {
+  font-family: var(--font-mono);
+}
+
+header {
+  grid-area: header;
+  min-width: 0;
+  width: 100%;
+}
+
+main {
+  grid-area: main;
+  min-width: 0;
+  width: 100%;
+}
+
+footer {
+  grid-area: footer;
+  min-width: 0;
+  width: 100%;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+@media screen and (max-width: 768px) {
+  :root {
+    --section-padding: 4.8rem;
   }
 }
