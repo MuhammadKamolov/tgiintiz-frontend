@@ -1,0 +1,279 @@
+.section {
+  padding-block: var(--section-padding, 8rem);
+  background-color: #f8fafc;
+}
+
+.departments_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.4rem;
+  margin-top: 3.2rem;
+  margin-bottom: 6rem;
+}
+
+.contact > div {
+  max-width: 100% !important;
+}
+
+.dept_card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 2.8rem;
+  background-color: #ffffff;
+  border: 0.1rem solid #e2e8f0;
+  border-radius: 1.2rem;
+  box-shadow: 0 0.2rem 0.4rem rgba(15, 23, 42, 0.03);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.dept_card:hover {
+  transform: translateY(-0.3rem);
+  border-color: #cbd5e1;
+  box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.06);
+}
+
+.dept_title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.contact_list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact_item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.4rem;
+  color: #475569;
+}
+
+.contact_item a {
+  color: #0f172a;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contact_item a:hover {
+  color: var(--orange, #ea580c);
+}
+
+.icon {
+  width: 1.8rem;
+  height: 1.8rem;
+  color: var(--orange, #ea580c);
+  flex-shrink: 0;
+}
+
+.bottom_grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3.2rem;
+  align-items: stretch;
+}
+
+.map_box {
+  width: 100%;
+  min-height: 38rem;
+  border-radius: 1.2rem;
+  overflow: hidden;
+  border: 0.1rem solid #e2e8f0;
+  background-color: #e2e8f0;
+  box-shadow: 0 0.4rem 1.2rem rgba(15, 23, 42, 0.04);
+}
+
+.map_box iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.requisites_card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.4rem;
+  padding: 3.2rem;
+  background-color: #0f172a;
+  color: #ffffff;
+  border-radius: 1.2rem;
+  box-shadow: 0 1rem 2.5rem rgba(15, 23, 42, 0.12);
+}
+
+.requisites_header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.requisites_tag {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #38bdf8;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.requisites_title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+}
+
+.req_list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.req_row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  border-bottom: 0.1rem solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 1rem;
+}
+
+.req_row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.req_label {
+  font-size: 1.1rem;
+  font-family: var(--font-mono);
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.req_value {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.dept_header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  border-bottom: 0.1rem solid #f1f5f9;
+  padding-bottom: 1.2rem;
+}
+
+.dept_position {
+  font-size: 1.2rem;
+  font-family: var(--font-mono);
+  color: var(--orange, #ea580c);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.dept_head {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #334155;
+  margin: 0;
+}
+
+.header_badges {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  margin-top: 2rem;
+  margin-bottom: 4rem;
+  flex-wrap: wrap;
+}
+
+.info_badge {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.2rem 2rem;
+  background-color: #ffffff;
+  border: 0.1rem solid #e2e8f0;
+  border-left: 0.3rem solid var(--orange, #ea580c);
+  border-radius: 0.8rem;
+  box-shadow: 0 0.2rem 0.6rem rgba(15, 23, 42, 0.03);
+}
+
+.badge_label {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge_value {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.badge_link {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--orange, #ea580c);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.badge_link:hover {
+  opacity: 0.8;
+}
+
+@media screen and (max-width: 640px) {
+  .header_badges {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    margin-bottom: 2.8rem;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .bottom_grid {
+    grid-template-columns: 1fr;
+    gap: 2.4rem;
+  }
+
+  .map_box {
+    min-height: 32rem;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .departments_grid {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    margin-top: 2.4rem;
+    margin-bottom: 4rem;
+  }
+
+  .dept_card,
+  .requisites_card {
+    padding: 2rem;
+  }
+
+  .requisites_title {
+    font-size: 1.8rem;
+  }
+}

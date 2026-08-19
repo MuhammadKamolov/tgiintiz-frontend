@@ -16,3 +16,13 @@ export type SpecialistItem = {
   title: string;
   category: string;
 };
+
+export type DocumentItem = {
+  id: number;
+  badge: string;
+  code: string;
+  title: string;
+  issuer: string;
+  validUntil: string;
+  imageUrl: string;
+};

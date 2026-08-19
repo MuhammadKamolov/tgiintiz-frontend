@@ -3,6 +3,14 @@
   background-color: #ffffff;
 }
 
+.section_blue {
+  background-color: var(--slate-dark) !important;
+}
+
+.section_blue h2 {
+  color: #ffffff !important;
+}
+
 .hero_header {
   max-width: 96rem;
 }

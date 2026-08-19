@@ -1,4 +1,5 @@
-export type ServiceCategory = 'all' | 'geology' | 'geodesy' | 'ecology' | 'lab';
+export type ServiceCategory =
+  'all' | 'geology' | 'geodesy' | 'hydrogeology' | 'seismic' | 'lab' | 'ecology';
 
 export type ServiceCategoryTab = {
   id: string;

@@ -15,46 +15,24 @@
   overflow: hidden;
   background-color: #f1f5f9;
   box-shadow: 0 1rem 2.5rem rgba(15, 23, 42, 0.08);
+}
 
-  .nav_btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 2;
-    width: 3.6rem;
-    height: 3.6rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    background-color: rgba(15, 23, 42, 0.65);
-    color: #ffffff;
-    border: none;
-    border-radius: 0.8rem;
-    font-size: 2.2rem;
-    line-height: 1;
-    cursor: pointer;
-    backdrop-filter: blur(4px);
-    transition: all 0.2s ease;
+.image_slider_controls {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1.2rem;
+  box-sizing: border-box;
+  z-index: 10;
+  pointer-events: none;
+}
 
-    &:first-of-type {
-      left: 1.2rem;
-    }
-
-    &:last-of-type {
-      right: 1.2rem;
-    }
-
-    &:hover:not(:disabled) {
-      background-color: var(--orange, #ea580c);
-      transform: translateY(-50%) scale(1.05);
-    }
-
-    &:disabled {
-      opacity: 0;
-      pointer-events: none;
-    }
-  }
+.image_slider_controls button {
+  pointer-events: auto;
 }
 
 .track {
@@ -123,20 +101,6 @@
 }
 
 @media screen and (max-width: 640px) {
-  .main_slide .nav_btn {
-    width: 3.2rem;
-    height: 3.2rem;
-    font-size: 1.8rem;
-
-    &:first-of-type {
-      left: 0.8rem;
-    }
-
-    &:last-of-type {
-      right: 0.8rem;
-    }
-  }
-
   .thumb_btn {
     width: 6.4rem;
   }

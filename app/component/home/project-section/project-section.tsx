@@ -16,8 +16,8 @@ const ProjectsSection = () => {
         <SectionHeader
           titleAs="h2"
           subTitle="Портфолио"
-          title="Доказанная компетенция"
-          description="Более тысячи объектов: дороги, мосты, высотные здания и промышленные комплексы по всей стране.">
+          title="Объекты государственного значения"
+          description="От плотины Рогунской ГЭС и международных аэропортов до высоковольтных ЛЭП — свыше 1000 реализованных проектов по всей стране">
           <Link to={PagePaths.Projects} className={classes.all_projects_link}>
             Все проекты <span className={classes.arrow}>↗</span>
           </Link>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import classes from './image-slider.module.css';
 import classNames from 'classnames';
+import SliderControls from '../slider-controls/slider-controls';
 
 type ImageGalleryProps = {
   images: string[];
@@ -42,23 +43,13 @@ const ImageSlider = ({ images, title }: ImageGalleryProps) => {
             />
           ))}
         </div>
-        <button
-          type="button"
-          className={classes.nav_btn}
-          onClick={handlePrev}
-          disabled={isSingleImage}
-          aria-label="Предыдущий слайд">
-          ‹
-        </button>
-
-        <button
-          type="button"
-          className={classes.nav_btn}
-          onClick={handleNext}
-          disabled={isSingleImage}
-          aria-label="Следующий слайд">
-          ›
-        </button>
+        <SliderControls
+          onPrev={handlePrev}
+          onNext={handleNext}
+          isPrevDisabled={currentIndex === 0}
+          isNextDisabled={currentIndex === images.length - 1}
+          className={classes.image_slider_controls}
+        />
       </div>
 
       {!isSingleImage && (

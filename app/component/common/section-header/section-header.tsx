@@ -8,7 +8,7 @@ type SectionHeaderProps = {
   title: string;
   titleAs: 'h1' | 'h2' | 'h3';
   className?: string;
-  description?: string;
+  description?: ReactNode;
   children?: ReactNode;
 };
 

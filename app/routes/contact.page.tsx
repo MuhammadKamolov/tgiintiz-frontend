@@ -1,5 +1,7 @@
+import ContactsCatalog from '~/component/contacts/contact-catalog/contact-catalog';
+
 const ContactPage = () => {
-    return <div>ContactPage</div>;
+  return <ContactsCatalog />;
 };
 
 export default ContactPage;

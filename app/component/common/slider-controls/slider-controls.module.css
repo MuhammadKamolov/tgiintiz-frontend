@@ -1,0 +1,43 @@
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.8rem;
+  height: 4.8rem;
+  border-radius: 50%;
+  background-color: #0f172a;
+  color: #ffffff;
+  border: 0.1rem solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  box-shadow: 0 0.4rem 1.2rem rgba(15, 23, 42, 0.15);
+  transition:
+    background-color 0.25s ease,
+    transform 0.2s ease,
+    opacity 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.button:hover:not(:disabled) {
+  background-color: var(--orange, #ea580c);
+  border-color: var(--orange, #ea580c);
+  transform: translateY(-0.2rem);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  opacity: 0.25;
+  background-color: #94a3b8;
+  border-color: transparent;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}

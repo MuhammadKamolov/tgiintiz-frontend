@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router';
+import Footer from '~/component/common/footer/footer';
 import Header from '~/component/common/header/header';
 
 const Layout = () => {
@@ -8,7 +9,7 @@ const Layout = () => {
       <main>
         <Outlet />
       </main>
-      <footer>footer</footer>
+      <Footer />
     </>
   );
 };

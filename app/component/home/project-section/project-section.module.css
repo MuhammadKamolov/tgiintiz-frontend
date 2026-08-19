@@ -62,20 +62,6 @@
 }
 
 @media screen and (max-width: 640px) {
-  .header_wrapper {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2rem;
-    margin-bottom: 2.8rem;
-  }
-
-  .header_content h2 {
-    font-size: 2.2rem;
-  }
-
-  .header_content p {
-    font-size: 1.4rem;
-  }
 
   .all_projects_link {
     width: 100%;

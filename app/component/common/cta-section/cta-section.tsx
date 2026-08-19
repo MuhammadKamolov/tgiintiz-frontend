@@ -2,17 +2,19 @@ import { Link } from 'react-router';
 
 import classes from './cta-section.module.css';
 import Container from '../container/container';
+import classNames from 'classnames';
 
 type CtaSectionProps = {
   title: string;
   description?: string;
   ctaCopy: string;
   ctaUrl: string;
+  className?: string;
 };
 
-const CtaSection = ({ title, description, ctaCopy, ctaUrl }: CtaSectionProps) => {
+const CtaSection = ({ title, description, ctaCopy, ctaUrl, className }: CtaSectionProps) => {
   return (
-    <section className={classes.section}>
+    <section className={classNames(classes.section, className)}>
       <Container className={classes.container}>
         <div className={classes.text_block}>
           <h2>{title}</h2>

@@ -1,8 +1,9 @@
-export type ProjectCategory = 'all' | 'roads' | 'bridges' | 'buildings' | 'industry';
+export type ProjectCategory =
+  'all' | 'roads' | 'bridges' | 'buildings' | 'industry' | 'energy' | 'mining' | 'water';
 export type ProjectStatus = 'completed' | 'in_progress';
 
 export type ProjectCategoryTab = {
-  id: string;
+  id: number;
   label: string;
   value: ProjectCategory;
 };
