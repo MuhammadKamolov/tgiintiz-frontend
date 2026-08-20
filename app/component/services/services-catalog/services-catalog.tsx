@@ -9,37 +9,61 @@ import { SERVICE_CATEGORY_TAB, SERVICES_DATA } from '~/constants/services';
 import CategoryTabs from '~/component/common/category-tabs/category-tabs';
 import CtaSection from '~/component/common/cta-section/cta-section';
 import { PagePaths } from '~/constants/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import SliderControls from '~/component/common/slider-controls/slider-controls';
 
 const ServiceCatalog = () => {
   const [searchParams] = useSearchParams();
   const currentCategory = searchParams.get('category') || 'all';
-  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [isPrevDisabled, setIsPrevDisabled] = useState(true);
+  const [isNextDisabled, setIsNextDisabled] = useState(false);
 
   const filteredServices =
     currentCategory === 'all'
       ? SERVICES_DATA
       : SERVICES_DATA.filter((item) => item.category === currentCategory);
 
-  const VISIBLE_COUNT = 4;
-  const maxIndex = Math.max(0, filteredServices.length - VISIBLE_COUNT);
-
-  function handleNext(maxIndex: number) {
-    if (currentIndex < maxIndex) {
-      setCurrentIndex(currentIndex + 1);
+  function handleScroll() {
+    if (!containerRef.current) {
+      return;
     }
-  }
 
-  function handlePrev() {
-    if (currentIndex > 0) {
-      setCurrentIndex(currentIndex - 1);
+    const scrollLeft = containerRef.current.scrollLeft;
+    const clientWidth = containerRef.current.clientWidth;
+    const scrollWidth = containerRef.current.scrollWidth;
+
+    if (scrollLeft <= 5) {
+      setIsPrevDisabled(true);
+    } else {
+      setIsPrevDisabled(false);
+    }
+    if (scrollLeft + clientWidth >= scrollWidth - 5) {
+      setIsNextDisabled(true);
+    } else {
+      setIsNextDisabled(false);
     }
   }
 
   useEffect(() => {
-    setCurrentIndex(0);
-  }, [currentCategory]);
+    handleScroll();
+  }, []);
+
+  function handleNext() {
+    if (containerRef.current) {
+      containerRef.current.scrollBy({ left: containerRef.current.clientWidth, behavior: 'smooth' });
+    }
+  }
+
+  function handlePrev() {
+    if (containerRef.current) {
+      containerRef.current.scrollBy({
+        left: -containerRef.current.clientWidth,
+        behavior: 'smooth',
+      });
+    }
+  }
 
   return (
     <section className={classes.section}>
@@ -48,15 +72,13 @@ const ServiceCatalog = () => {
           titleAs="h2"
           subTitle="Услуги · 6 ключевых направлений изысканий"
           title="Комплексный цикл инженерных изысканий"
-          description="От глубокого бурения до 600 м и сейсмического микрорайонирования до испытаний на прессах Tecnotest — полный спектр изысканий по государственным и международным стандартам."></SectionHeader>
-
-        <CategoryTabs tabs={SERVICE_CATEGORY_TAB} />
+          description="От глубокого бурения до 600 м и сейсмического микрорайонирования до испытаний на прессах Tecnotest — полный спектр изысканий по государственным и международным стандартам.">
+          <CategoryTabs tabs={SERVICE_CATEGORY_TAB} />
+        </SectionHeader>
 
         <div className={classes.slider_wrapper}>
-          <div className={classes.slider_container}>
-            <ul
-              className={classes.slider_track}
-              style={{ transform: `translateX(-${currentIndex * (100 / VISIBLE_COUNT)}%)` }}>
+          <div className={classes.slider_container} ref={containerRef} onScroll={handleScroll}>
+            <ul className={classes.slider_track}>
               {filteredServices.map((service) => (
                 <li key={service.id} className={classes.slider_item}>
                   <ServiceCard item={service} />
@@ -66,9 +88,9 @@ const ServiceCatalog = () => {
           </div>
           <SliderControls
             onPrev={handlePrev}
-            onNext={() => handleNext(maxIndex)}
-            isPrevDisabled={currentIndex === 0}
-            isNextDisabled={currentIndex >= maxIndex}
+            onNext={handleNext}
+            isPrevDisabled={isPrevDisabled}
+            isNextDisabled={isNextDisabled}
             className={classes.nav_controls}
           />
         </div>

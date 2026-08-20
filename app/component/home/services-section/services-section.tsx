@@ -1,27 +1,57 @@
 import { Link } from 'react-router';
+import { useEffect, useRef, useState } from 'react';
+
 import Container from '~/component/common/container/container';
 import ServiceCard from '~/component/common/service-card/service-card';
+import SectionHeader from '~/component/common/section-header/section-header';
+import SliderControls from '~/component/common/slider-controls/slider-controls';
 import { PagePaths } from '~/constants/navigation';
 import { SERVICES_DATA } from '~/constants/services';
+
 import classes from './services-section.module.css';
-import SectionHeader from '~/component/common/section-header/section-header';
-import { useState } from 'react';
-import SliderControls from '~/component/common/slider-controls/slider-controls';
 
 const ServicesSection = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const VISIBLE_COUNT = 4;
-  const maxIndex = Math.max(0, SERVICES_DATA.length - VISIBLE_COUNT);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [isPrevDisabled, setIsPrevDisabled] = useState(true);
+  const [isNextDisabled, setIsNextDisabled] = useState(false);
 
-  function handleNext(maxIndex: number) {
-    if (currentIndex < maxIndex) {
-      setCurrentIndex(currentIndex + 1);
+  function handleScroll() {
+    if (!containerRef.current) {
+      return;
+    }
+
+    const scrollLeft = containerRef.current.scrollLeft;
+    const clientWidth = containerRef.current.clientWidth;
+    const scrollWidth = containerRef.current.scrollWidth;
+
+    if (scrollLeft <= 5) {
+      setIsPrevDisabled(true);
+    } else {
+      setIsPrevDisabled(false);
+    }
+    if (scrollLeft + clientWidth >= scrollWidth - 5) {
+      setIsNextDisabled(true);
+    } else {
+      setIsNextDisabled(false);
+    }
+  }
+
+  useEffect(() => {
+    handleScroll();
+  }, []);
+
+  function handleNext() {
+    if (containerRef.current) {
+      containerRef.current.scrollBy({ left: containerRef.current.clientWidth, behavior: 'smooth' });
     }
   }
 
   function handlePrev() {
-    if (currentIndex > 0) {
-      setCurrentIndex(currentIndex - 1);
+    if (containerRef.current) {
+      containerRef.current.scrollBy({
+        left: -containerRef.current.clientWidth,
+        behavior: 'smooth',
+      });
     }
   }
 
@@ -39,10 +69,8 @@ const ServicesSection = () => {
         </SectionHeader>
 
         <div className={classes.slider_wrapper}>
-          <div className={classes.slider_container}>
-            <ul
-              className={classes.slider_track}
-              style={{ transform: `translateX(-${currentIndex * (100 / VISIBLE_COUNT)}%)` }}>
+          <div className={classes.slider_container} ref={containerRef} onScroll={handleScroll}>
+            <ul className={classes.slider_track}>
               {SERVICES_DATA.map((service) => (
                 <li key={service.id} className={classes.slider_item}>
                   <ServiceCard item={service} />
@@ -52,9 +80,9 @@ const ServicesSection = () => {
           </div>
           <SliderControls
             onPrev={handlePrev}
-            onNext={() => handleNext(maxIndex)}
-            isPrevDisabled={currentIndex === 0}
-            isNextDisabled={currentIndex >= maxIndex}
+            onNext={handleNext}
+            isPrevDisabled={isPrevDisabled}
+            isNextDisabled={isNextDisabled}
             className={classes.nav_controls}
           />
         </div>

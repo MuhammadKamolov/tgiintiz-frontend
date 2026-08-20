@@ -10,29 +10,37 @@
 
 .slider_container {
   width: 100%;
-  overflow: hidden;
   padding-block: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.slider_container::-webkit-scrollbar {
+  display: none;
 }
 
 .slider_track {
   display: flex;
   margin: 0;
   padding: 0;
-  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
   list-style: none;
 }
 
 .slider_item {
+  flex: 0 0 25%;
   max-width: 25%;
   padding-inline: 1.2rem;
   box-sizing: border-box;
-  flex: 0 0 25%;
+  scroll-snap-align: start;
+  flex-shrink: 0;
 }
 
 .nav_controls {
   display: flex;
-  justify-content: flex-end;
   align-items: center;
+  justify-content: flex-end;
   gap: 1.2rem;
   margin-top: 2.4rem;
 }
@@ -73,8 +81,8 @@
 
 @media screen and (max-width: 1024px) {
   .slider_item {
-    max-width: 50%;
     flex: 0 0 50%;
+    max-width: 50%;
   }
 }
 
@@ -85,7 +93,7 @@
   }
 
   .slider_item {
-    max-width: 100%;
     flex: 0 0 100%;
+    max-width: 100%;
   }
 }
