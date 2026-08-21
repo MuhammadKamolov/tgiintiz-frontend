@@ -1,6 +1,6 @@
 .section {
   padding-block: var(--section-padding);
-  background-color: #f8fafc;
+  background-color: var(--bg-main);
 }
 
 .card_wrapper {
@@ -8,7 +8,7 @@
   grid-template-columns: 1.1fr 0.9fr;
   gap: 4rem;
   align-items: center;
-  background-color: var(--slate-dark);
+  background-color: var(--text-main);
   border-radius: 1.6rem;
   padding: 4.8rem;
   box-sizing: border-box;
@@ -34,19 +34,19 @@
   gap: 0.8rem;
   margin-top: 3.2rem;
   padding: 1.2rem 2.4rem;
-  background-color: var(--orange, #ea580c);
+  background-color: var(--terracotta);
   color: #ffffff;
   font-size: 1.4rem;
   font-weight: 600;
   text-decoration: none;
   border-radius: 0.6rem;
   transition: all 0.2s ease;
-  box-shadow: 0 0.4rem 1.2rem rgba(234, 88, 12, 0.25);
+  box-shadow: 0 0.4rem 1.2rem rgba(194, 65, 12, 0.25);
 
   &:hover {
-    background-color: #c2410c;
+    background-color: #a3360a;
     transform: translateY(-0.2rem);
-    box-shadow: 0 0.6rem 1.6rem rgba(234, 88, 12, 0.35);
+    box-shadow: 0 0.6rem 1.6rem rgba(194, 65, 12, 0.35);
   }
 }
 
@@ -74,9 +74,10 @@
 }
 
 .code {
+  font-family: var(--font-mono);
   font-size: 1.2rem;
   font-weight: 700;
-  color: #38bdf8;
+  color: var(--cobalt);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 0.8rem;

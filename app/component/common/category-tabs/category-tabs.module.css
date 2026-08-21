@@ -14,9 +14,9 @@
   padding: 1rem 1.6rem;
   font-size: 1.4rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text-main);
   background-color: #ffffff;
-  border: 0.1rem solid #e2e8f0;
+  border: 0.1rem solid var(--border);
   border-radius: 0.8rem;
   cursor: pointer;
   box-shadow: 0 0.2rem 0.4rem rgba(15, 23, 42, 0.04);
@@ -29,20 +29,20 @@
 }
 
 .active_trigger {
-  border-color: var(--orange, #ea580c);
-  color: var(--orange, #ea580c);
-  background-color: rgba(234, 88, 12, 0.03);
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+  background-color: rgba(194, 65, 12, 0.04);
 }
 
 .arrow {
-  color: #64748b;
+  color: var(--text-muted);
   transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   flex-shrink: 0;
 }
 
 .arrow_active {
   transform: rotate(180deg);
-  color: var(--orange, #ea580c);
+  color: var(--terracotta);
 }
 
 .dropdown {
@@ -55,7 +55,7 @@
   flex-direction: column;
   padding: 0.4rem;
   background-color: #ffffff;
-  border: 0.1rem solid #e2e8f0;
+  border: 0.1rem solid var(--border);
   border-radius: 0.8rem;
   box-shadow: 0 1rem 2.5rem rgba(15, 23, 42, 0.12);
   opacity: 0;
@@ -91,25 +91,25 @@
   transition: all 0.15s ease;
 
   &:hover {
-    color: #0f172a;
+    color: var(--text-main);
     background-color: #f8fafc;
   }
 }
 
 .active_item {
-  color: var(--orange, #ea580c);
+  color: var(--terracotta);
   font-weight: 700;
-  background-color: rgba(234, 88, 12, 0.06);
+  background-color: rgba(194, 65, 12, 0.06);
 
   &:hover {
-    color: var(--orange, #ea580c);
-    background-color: rgba(234, 88, 12, 0.1);
+    color: var(--terracotta);
+    background-color: rgba(194, 65, 12, 0.1);
   }
 }
 
 .check_mark {
   font-size: 1.2rem;
-  color: var(--orange, #ea580c);
+  color: var(--terracotta);
 }
 
 @media screen and (max-width: 640px) {

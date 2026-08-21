@@ -1,6 +1,6 @@
 .section {
   padding-block: var(--section-padding);
-  background-color: #f8fafc;
+  background-color: var(--bg-main);
 }
 
 .slider_wrapper {

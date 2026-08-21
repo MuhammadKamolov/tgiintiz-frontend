@@ -1,6 +1,6 @@
 .section {
   padding-block: var(--section-padding, 8rem);
-  background-color: #f8fafc;
+  background-color: var(--bg-main);
 }
 
 .departments_grid {
@@ -20,8 +20,8 @@
   flex-direction: column;
   gap: 1.6rem;
   padding: 2.8rem;
-  background-color: #ffffff;
-  border: 0.1rem solid #e2e8f0;
+  background-color: var(--bg-card);
+  border: 0.1rem solid var(--border);
   border-radius: 1.2rem;
   box-shadow: 0 0.2rem 0.4rem rgba(15, 23, 42, 0.03);
   transition:
@@ -32,14 +32,14 @@
 
 .dept_card:hover {
   transform: translateY(-0.3rem);
-  border-color: #cbd5e1;
+  border-color: rgba(194, 65, 12, 0.4);
   box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.06);
 }
 
 .dept_title {
   font-size: 1.8rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-main);
   margin: 0;
 }
 
@@ -57,24 +57,24 @@
   align-items: center;
   gap: 1rem;
   font-size: 1.4rem;
-  color: #475569;
+  color: var(--text-muted);
 }
 
 .contact_item a {
-  color: #0f172a;
+  color: var(--text-main);
   font-weight: 600;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .contact_item a:hover {
-  color: var(--orange, #ea580c);
+  color: var(--terracotta);
 }
 
 .icon {
   width: 1.8rem;
   height: 1.8rem;
-  color: var(--orange, #ea580c);
+  color: var(--terracotta);
   flex-shrink: 0;
 }
 
@@ -90,8 +90,8 @@
   min-height: 38rem;
   border-radius: 1.2rem;
   overflow: hidden;
-  border: 0.1rem solid #e2e8f0;
-  background-color: #e2e8f0;
+  border: 0.1rem solid var(--border);
+  background-color: var(--border);
   box-shadow: 0 0.4rem 1.2rem rgba(15, 23, 42, 0.04);
 }
 
@@ -107,7 +107,7 @@
   justify-content: space-between;
   gap: 2.4rem;
   padding: 3.2rem;
-  background-color: #0f172a;
+  background-color: var(--text-main);
   color: #ffffff;
   border-radius: 1.2rem;
   box-shadow: 0 1rem 2.5rem rgba(15, 23, 42, 0.12);
@@ -123,7 +123,7 @@
   font-family: var(--font-mono);
   font-size: 1.1rem;
   font-weight: 600;
-  color: #38bdf8;
+  color: var(--cobalt);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -179,7 +179,7 @@
 .dept_position {
   font-size: 1.2rem;
   font-family: var(--font-mono);
-  color: var(--orange, #ea580c);
+  color: var(--terracotta);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-weight: 600;
@@ -206,9 +206,9 @@
   flex-direction: column;
   gap: 0.4rem;
   padding: 1.2rem 2rem;
-  background-color: #ffffff;
-  border: 0.1rem solid #e2e8f0;
-  border-left: 0.3rem solid var(--orange, #ea580c);
+  background-color: var(--bg-card);
+  border: 0.1rem solid var(--border);
+  border-left: 0.3rem solid var(--terracotta);
   border-radius: 0.8rem;
   box-shadow: 0 0.2rem 0.6rem rgba(15, 23, 42, 0.03);
 }
@@ -217,7 +217,7 @@
   font-family: var(--font-mono);
   font-size: 1.1rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -225,13 +225,13 @@
 .badge_value {
   font-size: 1.4rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text-main);
 }
 
 .badge_link {
   font-size: 1.4rem;
   font-weight: 600;
-  color: var(--orange, #ea580c);
+  color: var(--terracotta);
   text-decoration: none;
   transition: opacity 0.2s ease;
 }

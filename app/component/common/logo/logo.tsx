@@ -19,20 +19,20 @@ const Logo: FC<CommonProps> = ({ className, style }) => {
         className={classes.icon}>
         <path
           d="M8 26L20 33L32 26"
-          stroke="#0284C7"
+          stroke="#0284c7"
           strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M8 20L20 27L32 20"
-          stroke="#0284C7"
+          stroke="#0284c7"
           strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeOpacity="0.7"
         />
-        <path d="M20 7L32 14L20 21L8 14L20 7Z" fill="#EA580C" />
+        <path d="M20 7L32 14L20 21L8 14L20 7Z" fill="#c2410c" />
         <circle cx="20" cy="14" r="2.5" fill="#FFFFFF" />
       </svg>
       <div className={classes.textBlock}>

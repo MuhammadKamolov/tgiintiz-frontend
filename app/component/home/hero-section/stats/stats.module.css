@@ -2,10 +2,10 @@
   display: grid;
   width: 100%;
   grid-template-columns: repeat(3, 1fr);
-  align-self: end; /* Гарантирует прижим к самому низу */
-  border-top: 0.1rem solid rgba(255, 255, 255, 0.1);
-  padding-top: 2rem;
-  padding-bottom: 0.5rem;
+  align-self: end;
+  border-top: 0.1rem solid rgba(255, 255, 255, 0.12);
+  padding-top: 2.4rem;
+  padding-bottom: 0.8rem;
 
   & > div {
     display: flex;
@@ -14,7 +14,7 @@
     padding-right: 2rem;
 
     &:not(:last-child) {
-      border-right: 0.1rem solid rgba(255, 255, 255, 0.1);
+      border-right: 0.1rem solid rgba(255, 255, 255, 0.12);
     }
 
     &:not(:first-child) {
@@ -36,17 +36,18 @@
 
   & span {
     color: #ffffff;
-    font-size: clamp(3rem, 3.5vw, 3.8rem);
+    font-size: clamp(3rem, 3.5vw, 4rem);
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.02em;
   }
 
   & small {
-    color: #38bdf8;
+    color: var(--cobalt);
+    font-family: var(--font-mono);
     font-size: 1.1rem;
     font-weight: 600;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
 }

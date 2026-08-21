@@ -16,15 +16,16 @@
   gap: 1.2rem;
 
   & h2 {
-    color: #0f172a;
+    color: var(--text-main);
     font-size: clamp(2.2rem, 3.5vw, 3.6rem);
     font-weight: 700;
     line-height: 1.2;
     margin: 0;
+    letter-spacing: -0.02em;
   }
 
   & p {
-    color: #64748b;
+    color: var(--text-muted);
     font-size: 1.6rem;
     line-height: 1.5;
     margin: 0;

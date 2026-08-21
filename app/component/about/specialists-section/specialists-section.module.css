@@ -1,7 +1,7 @@
 .section {
   padding-block: var(--section-padding);
-  background-color: #f8fafc;
-  border-top: 0.1rem solid #e2e8f0;
+  background-color: var(--bg-main);
+  border-top: 0.1rem solid var(--border);
 }
 
 .grid {
@@ -9,7 +9,7 @@
   grid-template-columns: repeat(4, 1fr);
   margin-top: 3.2rem;
   padding-top: 3.2rem;
-  border-top: 0.1rem solid #e2e8f0;
+  border-top: 0.1rem solid var(--border);
 }
 
 .card {
@@ -25,7 +25,7 @@
 
   &:not(:first-child) {
     padding-left: 2.4rem;
-    border-left: 0.1rem solid #e2e8f0;
+    border-left: 0.1rem solid var(--border);
   }
 }
 
@@ -38,7 +38,7 @@
 .card_icon {
   width: 2rem;
   height: 2rem;
-  color: var(--orange, #ea580c);
+  color: var(--terracotta);
   stroke: currentColor;
   flex-shrink: 0;
 }
@@ -47,7 +47,7 @@
   font-family: var(--font-heading);
   font-size: clamp(2.8rem, 3.5vw, 3.6rem);
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
   line-height: 1;
 }
 
@@ -61,7 +61,7 @@
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.35;
-  color: #0f172a;
+  color: var(--text-main);
   margin: 0;
 }
 
@@ -69,7 +69,7 @@
   font-family: var(--font-mono);
   font-size: 1.1rem;
   font-weight: 600;
-  color: #0284c7;
+  color: var(--cobalt);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -84,7 +84,7 @@
     padding-right: 2rem;
 
     &:nth-child(2n) {
-      border-left: 0.1rem solid #e2e8f0;
+      border-left: 0.1rem solid var(--border);
       padding-left: 2rem;
     }
 
@@ -104,7 +104,7 @@
   .card {
     padding: 0 !important;
     border-left: none !important;
-    border-bottom: 0.1rem solid #e2e8f0;
+    border-bottom: 0.1rem solid var(--border);
     padding-bottom: 2rem !important;
 
     &:last-child {

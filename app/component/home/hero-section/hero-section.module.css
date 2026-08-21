@@ -1,8 +1,8 @@
 .section {
-  --header-height: 6rem;
+  --header-height: 6.4rem;
   position: relative;
-  min-height: calc(100vh - var(--header-height, 6rem));
-  background-color: #0b1329;
+  min-height: calc(100vh - var(--header-height));
+  background-color: #0f172a;
   background-image: url('/images/hero-img.webp');
   background-repeat: no-repeat;
   background-size: cover;
@@ -14,9 +14,9 @@
     inset: 0;
     background: linear-gradient(
       90deg,
-      rgba(11, 19, 41, 0.96) 0%,
-      rgba(11, 19, 41, 0.85) 55%,
-      rgba(11, 19, 41, 0.5) 100%
+      rgba(15, 23, 42, 0.96) 0%,
+      rgba(15, 23, 42, 0.88) 55%,
+      rgba(15, 23, 42, 0.55) 100%
     );
     z-index: 1;
   }
@@ -27,7 +27,7 @@
     display: grid;
     grid-template-rows: 1fr auto;
     align-items: center;
-    min-height: calc(100vh - var(--header-height, 6rem));
+    min-height: calc(100vh - var(--header-height));
     padding-top: 2.5rem;
     padding-bottom: 2rem;
     color: #ffffff;
@@ -79,34 +79,35 @@
     font-size: 1.5rem;
     font-weight: 600;
     text-decoration: none;
-    border-radius: 0.4rem;
+    border-radius: 0.6rem;
     padding: 1.2rem 2.6rem;
     box-sizing: border-box;
-    transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease,
-      transform 0.2s ease;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   & a:first-child {
     gap: 0.8rem;
-    background-color: var(--orange, #ea580c);
+    background-color: var(--terracotta);
     color: #ffffff;
+    box-shadow: 0 0.4rem 1.4rem rgba(194, 65, 12, 0.3);
 
     &:hover {
-      background-color: #c2410c;
+      background-color: #a3360a;
+      transform: translateY(-0.2rem);
+      box-shadow: 0 0.6rem 2rem rgba(194, 65, 12, 0.4);
     }
   }
 
   & a:last-child {
     background-color: rgba(255, 255, 255, 0.06);
-    color: #fff;
-    border: 0.1rem solid rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(0.4rem);
+    color: #ffffff;
+    border: 0.1rem solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(0.8rem);
 
     &:hover {
-      background-color: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.3);
+      background-color: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.35);
+      transform: translateY(-0.2rem);
     }
   }
 }
@@ -123,7 +124,6 @@
 }
 
 @media screen and (max-width: 640px) {
-
   .hero_content {
     gap: 2rem;
   }

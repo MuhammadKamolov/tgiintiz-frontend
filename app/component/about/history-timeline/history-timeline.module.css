@@ -1,7 +1,7 @@
 .section {
   padding-block: var(--section-padding);
-  background-color: #ffffff;
-  border-top: 0.1rem solid #f1f5f9;
+  background-color: var(--bg-card);
+  border-top: 0.1rem solid var(--border);
 }
 
 .timeline_grid {
@@ -23,7 +23,7 @@
 
   &:not(:first-child) {
     padding-left: 2.4rem;
-    border-left: 0.1rem solid #f1f5f9;
+    border-left: 0.1rem solid var(--border);
   }
 }
 
@@ -34,7 +34,7 @@
   font-family: var(--font-mono);
   font-size: 1.3rem;
   font-weight: 600;
-  color: #0284c7;
+  color: var(--cobalt);
   letter-spacing: 0.03em;
 }
 
@@ -55,7 +55,7 @@
     padding-right: 2rem;
 
     &:nth-child(2n) {
-      border-left: 0.1rem solid #f1f5f9;
+      border-left: 0.1rem solid var(--border);
       padding-left: 2rem;
     }
 
@@ -76,7 +76,7 @@
   .timeline_item {
     padding: 0 !important;
     border-left: none !important;
-    border-bottom: 0.1rem solid #f1f5f9;
+    border-bottom: 0.1rem solid var(--border);
     padding-bottom: 2rem !important;
 
     &:last-child {

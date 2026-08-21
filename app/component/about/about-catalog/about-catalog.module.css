@@ -1,10 +1,10 @@
 .section {
   padding-block: var(--section-padding);
-  background-color: #ffffff;
+  background-color: var(--bg-card);
 }
 
 .section_blue {
-  background-color: var(--slate-dark) !important;
+  background-color: var(--text-main) !important;
 }
 
 .section_blue h2 {
@@ -19,7 +19,7 @@
   font-size: clamp(3.6rem, 4.8vw, 5.8rem);
   font-weight: 800;
   line-height: 1.05;
-  color: #0f172a;
+  color: var(--text-main);
   letter-spacing: -0.03em;
   margin: 0;
 }
@@ -28,5 +28,5 @@
   max-width: 68rem;
   font-size: clamp(1.6rem, 2vw, 1.8rem);
   line-height: 1.5;
-  color: #64748b;
+  color: var(--text-muted);
 }

@@ -9,7 +9,7 @@
 .table_wrapper {
   width: 100%;
   overflow-x: auto;
-  border: 0.1rem solid #f1f5f9;
+  border: 0.1rem solid var(--border);
   border-radius: 0.6rem;
   margin-top: 2rem;
 }
@@ -18,7 +18,7 @@
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  background-color: #ffffff;
+  background-color: var(--bg-card);
   table-layout: fixed;
 }
 
@@ -41,10 +41,10 @@
   padding: 1rem 1.4rem;
   font-family: var(--font-mono);
   font-size: 1.1rem;
-  color: #64748b;
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  border-bottom: 0.1rem solid #e2e8f0;
+  border-bottom: 0.1rem solid var(--border);
   border-right: 0.1rem solid #f1f5f9;
   background-color: #fafafa;
 
@@ -55,7 +55,7 @@
 
 tbody .table_row {
   border-bottom: 0.1rem solid #f1f5f9;
-  border-left: 0.4rem solid #ea580c;
+  border-left: 0.4rem solid var(--terracotta);
   transition: background-color 0.2s ease;
 
   &:last-child {
@@ -68,16 +68,16 @@ tbody .table_row {
 }
 
 tbody .table_row:nth-child(1) {
-  border-left-color: rgba(234, 88, 12, 0.35);
+  border-left-color: rgba(194, 65, 12, 0.35);
 }
 tbody .table_row:nth-child(2) {
-  border-left-color: rgba(234, 88, 12, 0.55);
+  border-left-color: rgba(194, 65, 12, 0.55);
 }
 tbody .table_row:nth-child(3) {
-  border-left-color: rgba(234, 88, 12, 0.75);
+  border-left-color: rgba(194, 65, 12, 0.75);
 }
 tbody .table_row:nth-child(4) {
-  border-left-color: rgba(234, 88, 12, 1);
+  border-left-color: rgba(194, 65, 12, 1);
 }
 
 .cell {
@@ -94,12 +94,12 @@ tbody .table_row:nth-child(4) {
   &:first-of-type {
     font-size: 1.4rem;
     font-weight: 700;
-    color: #0f172a;
+    color: var(--text-main);
   }
 
   &:nth-child(2) {
     font-family: var(--font-mono);
-    color: #475569;
+    color: var(--text-muted);
     letter-spacing: 0.03em;
   }
 }

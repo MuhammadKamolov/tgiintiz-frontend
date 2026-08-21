@@ -97,7 +97,7 @@
 
 .active {
   opacity: 1;
-  border-color: var(--orange, #ea580c);
+  border-color: var(--terracotta);
   transform: scale(1.03);
 }
 
