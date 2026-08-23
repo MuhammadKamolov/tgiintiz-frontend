@@ -10,7 +10,7 @@
 .main_slide {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 10.5;
   border-radius: 1.6rem;
   overflow: hidden;
   background-color: #f1f5f9;
@@ -45,7 +45,7 @@
   scrollbar-width: none;
 
   &::-webkit-scrollbar {
-    display: none; 
+    display: none;
   }
 }
 

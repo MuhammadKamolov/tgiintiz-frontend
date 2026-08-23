@@ -36,6 +36,7 @@
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 6rem;
+  margin-bottom: 6rem;
 }
 
 .text_block {
@@ -94,80 +95,151 @@
   margin-inline: 0.4rem;
 }
 
-@media screen and (max-width: 900px) {
-  .detail_layout {
+/* Новые блоки: Нормативная база и Оборудование */
+.extra_sections {
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+  padding-top: 4rem;
+  border-top: 1px solid var(--border);
+}
+
+.two_col_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+.normative_list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  margin-top: 2rem;
+}
+
+.normative_item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.doc_icon {
+  font-size: 1.8rem;
+  color: var(--cobalt);
+  flex-shrink: 0;
+}
+
+.normative_item h4 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 0.2rem 0;
+  font-family: var(--font-mono);
+}
+
+.normative_item p {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.equipment_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6rem;
+  margin-top: 2rem;
+}
+
+.equip_card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.8rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
+}
+
+.equip_card h4 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.equip_card span {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cobalt);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Блок Регламент работ */
+.workflow_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.workflow_card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 2.4rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.02);
+}
+
+.step_num {
+  font-family: var(--font-heading);
+  font-size: 3.6rem;
+  font-weight: 800;
+  color: #e2e8f0;
+  line-height: 1;
+}
+
+.workflow_card h4 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.workflow_card p {
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+@media screen and (max-width: 1024px) {
+  .detail_layout,
+  .two_col_grid {
     grid-template-columns: 1fr;
     gap: 3.2rem;
   }
 
-  .nav_path {
-    margin-bottom: 2.4rem;
-  }
-}
-
-.not_found {
-  display: flex;
-  min-height: 48vh;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background-color: var(--bg-card);
-  text-align: center;
-  border: 0.1rem solid var(--border);
-  border-radius: 1.6rem;
-  margin-top: 2rem;
-  padding: 4rem 2rem;
-  box-shadow: 0 0.4rem 2rem rgba(15, 23, 42, 0.04);
-
-  & h2 {
-    color: var(--text-main);
-    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin: 0 0 1.2rem 0;
-  }
-
-  & p {
-    color: var(--text-muted);
-    font-size: 1.6rem;
-    line-height: 1.5;
-    margin: 0 0 2.8rem 0;
-  }
-}
-
-.back_btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  background-color: var(--terracotta);
-  color: #ffffff;
-  font-size: 1.4rem;
-  font-weight: 600;
-  text-decoration: none;
-  border-radius: 0.6rem;
-  padding: 1.2rem 2.4rem;
-  box-shadow: 0 0.4rem 1.2rem rgba(194, 65, 12, 0.2);
-  transition: all 0.2s ease;
-
-  &:hover {
-    background-color: #a3360a;
-    box-shadow: 0 0.6rem 1.6rem rgba(194, 65, 12, 0.3);
-    transform: translateY(-0.2rem);
+  .workflow_grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media screen and (max-width: 640px) {
-  .not_found {
-    min-height: 36vh;
-    padding: 3rem 1.6rem;
-
-    & p {
-      font-size: 1.4rem;
-    }
+  .equipment_grid,
+  .workflow_grid {
+    grid-template-columns: 1fr;
   }
 
-  .back_btn {
-    width: 100%;
-    justify-content: center;
+  .nav_path {
+    margin-bottom: 2.4rem;
   }
 }

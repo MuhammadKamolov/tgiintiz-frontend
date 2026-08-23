@@ -1,10 +1,33 @@
 export type ServiceCategory =
-  'all' | 'geology' | 'geodesy' | 'hydrogeology' | 'seismic' | 'lab' | 'ecology';
+  | 'all'
+  | 'geology'
+  | 'geodesy'
+  | 'hydrogeology'
+  | 'seismic'
+  | 'lab'
+  | 'ecology'
+  | 'hydrometeorology';
 
 export type ServiceCategoryTab = {
   id: string;
   label: string;
   value: ServiceCategory;
+};
+
+export type NormativeItem = {
+  code: string;
+  title: string;
+};
+
+export type EquipmentDetail = {
+  name: string;
+  spec: string;
+};
+
+export type WorkflowStep = {
+  step: string;
+  title: string;
+  description: string;
 };
 
 export type ServiceItem = {
@@ -16,4 +39,7 @@ export type ServiceItem = {
   description: string;
   fullDescription?: string;
   imageUrl: string;
+  normativeBase?: NormativeItem[];
+  equipment?: EquipmentDetail[];
+  workflow?: WorkflowStep[];
 };

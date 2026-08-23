@@ -23,7 +23,7 @@ export const PROJECT_DATA: ProjectItem[] = [
     location: 'Рогунская, Нурекская, Хорогская, Мургабская, Варзобская, Кайракумская ГЭС',
     fullDescription:
       'Инженерно-технические изыскания на гидроэнергетических объектах Таджикистана. Включали установку пьезометрических датчиков и полевые опытные испытания (SPT, CPT, кустовые откачки скважин).',
-    imageUrl: '/images/main-image-project-1.jpg',
+    imageUrl: '/images/projects/main-project-images/main-image-project-1.webp',
     images: [
       '/images/projects/rogun/image-1.webp',
       '/images/projects/rogun/image-2.webp',
@@ -71,7 +71,7 @@ export const PROJECT_DATA: ProjectItem[] = [
     location: 'г. Душанбе (Таджикистан), г. Кабул (Афганистан)',
     fullDescription:
       'Комплекс инженерно-изыскательских и строительных работ для посольских комплексов иностранных государств в г. Душанбе и Посольства Республики Таджикистан в г. Кабуле.',
-    imageUrl: '/images/main-image-project-2.jpg',
+    imageUrl: '/images/projects/main-project-images/main-image-project-2.webp',
     status: 'completed',
     statusLabel: 'Завершён',
     workScope: [
@@ -112,7 +112,7 @@ export const PROJECT_DATA: ProjectItem[] = [
     location: 'г. Душанбе, Айни, Хорог, Худжанд',
     fullDescription:
       'Инженерные изыскания для проектов реконструкции, расширения и строительства ключевых аэропортовых комплексов Республики Таджикистан.',
-    imageUrl: '/images/main-image-project-3.jpg',
+    imageUrl: '/images/projects/main-project-images/main-image-project-3.webp',
     status: 'completed',
     statusLabel: 'Завершён',
     workScope: [
@@ -153,7 +153,7 @@ export const PROJECT_DATA: ProjectItem[] = [
     location: 'г. Турсунзаде, г. Душанбе',
     fullDescription:
       'Комплексные изыскания для восстановления алюминиевого завода, а также строительство здания «Русский Алюминий» с бурением скважин для хозяйственно-питьевого водоснабжения.',
-    imageUrl: '/images/main-image-project-4.jpg',
+    imageUrl: '/images/projects/main-project-images/main-image-project-4.webp',
     status: 'completed',
     statusLabel: 'Завершён',
     workScope: [
@@ -194,7 +194,7 @@ export const PROJECT_DATA: ProjectItem[] = [
     location: 'ПС Геран, Руми, Байпаза, Регар, Кайракум',
     fullDescription:
       'Комплекс изысканий для строительства подстанций 220 кВ и высоковольтных линий электропередачи, включая геотехнический мониторинг осадок зданий.',
-    imageUrl: '/images/main-image-project-5.jpg',
+    imageUrl: '/images/projects/main-project-images/main-image-project-5.webp',
     status: 'completed',
     statusLabel: 'Завершён',
     workScope: [
@@ -235,7 +235,7 @@ export const PROJECT_DATA: ProjectItem[] = [
     location: 'Трасса Душанбе-Чанак, месторождения Кумарг, Пакруд, Кончоч',
     fullDescription:
       'Изыскания для строительства автодороги Душанбе — Чанак, а также сопровождение проектов на месторождениях Кумарг, Пакруд, Кончоч, ШафтиМичгон и Чоре.',
-    imageUrl: '/images/main-image-project-6.jpg',
+    imageUrl: '/images/projects/main-project-images/main-image-project-6.webp',
     status: 'completed',
     statusLabel: 'Завершён',
     workScope: [
@@ -275,7 +275,7 @@ export const PROJECT_DATA: ProjectItem[] = [
     location: 'г. Хорог (Таджикистан), г. Текели, г. Нарын',
     fullDescription:
       'Комплексные инженерно-геологические, топографические и геофизические изыскания для кампусов международной сети Университета Центральной Азии.',
-    imageUrl: '/images/main-image-project-7.jpg',
+    imageUrl: '/images/projects/main-project-images/main-image-project-7.webp',
     status: 'completed',
     statusLabel: 'Завершён',
     workScope: [
@@ -309,7 +309,7 @@ export const PROJECT_DATA: ProjectItem[] = [
     location: 'Республика Таджикистан (региональные центры)',
     fullDescription:
       'Инженерные изыскания для проектов модернизации и реабилитации ключевых медицинских учреждений и объектов энергетического сектора.',
-    imageUrl: '/images/main-image-project-8.jpg',
+    imageUrl: '/images/projects/main-project-images/main-image-project-8.webp',
     status: 'completed',
     statusLabel: 'Завершён',
     workScope: [
@@ -343,7 +343,7 @@ export const PROJECT_DATA: ProjectItem[] = [
     location: 'Месторождения Кумарг, Пакруд, Кончоч, ШафтиМичгон, Чоре',
     fullDescription:
       'Комплексные инженерно-геологические и топографические изыскания для разработки высокогорных рудных месторождений и строительства инфраструктуры обогатительных комбинатов.',
-    imageUrl: '/images/main-image-project-9.jpg',
+    imageUrl: '/images/projects/main-project-images/main-image-project-9.webp',
     status: 'completed',
     statusLabel: 'Завершён',
     workScope: [
@@ -377,7 +377,7 @@ export const PROJECT_DATA: ProjectItem[] = [
     location: 'г. Душанбе, г. Турсунзаде и Согдийская область',
     fullDescription:
       'Поисково-разведочные и эксплуатационные гидрогеологические работы, бурение кустовых скважин ударно-канатным способом и оценка запасов подземных вод для питьевых нужд.',
-    imageUrl: '/images/main-image-project-10.jpg',
+    imageUrl: '/images/projects/main-project-images/main-image-project-10.webp',
     status: 'completed',
     statusLabel: 'Завершён',
     workScope: [
@@ -411,7 +411,7 @@ export const PROJECT_DATA: ProjectItem[] = [
     location: 'Согдийская и Хатлонская области',
     fullDescription:
       'Инженерно-технические изыскания под трассы высоковольтных линий электропередачи 220 кВ, включая испытания грунтов основания опор (SPT, CPT) и геодезическую привязку.',
-    imageUrl: '/images/main-image-project-11.jpg',
+    imageUrl: '/images/projects/main-project-images/main-image-project-11.webp',
     status: 'completed',
     statusLabel: 'Завершён',
     workScope: [
@@ -445,7 +445,7 @@ export const PROJECT_DATA: ProjectItem[] = [
     location: 'ПС Геран, Руми, Байпаза, Регар, Кайракум',
     fullDescription:
       'Инженерно-геологические изыскания, геофизические исследования и геотехнический мониторинг осадок зданий и оборудования ключевых подстанций 220 кВ Таджикистана.',
-    imageUrl: '/images/main-image-project-12.jpg',
+    imageUrl: '/images/projects/main-project-images/main-image-project-12.webp',
     status: 'completed',
     statusLabel: 'Завершён',
     workScope: [

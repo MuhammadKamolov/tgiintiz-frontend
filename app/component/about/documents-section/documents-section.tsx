@@ -7,6 +7,7 @@ import type { DocumentItem } from '~/types/about';
 
 export const DocumentsSection = () => {
   const [selectedDoc, setSelectedDoc] = useState<DocumentItem | null>(null);
+
   return (
     <section className={classes.section}>
       <Container>
@@ -29,27 +30,31 @@ export const DocumentsSection = () => {
               key={item.id}
               className={classes.card}
               onClick={() => setSelectedDoc(item)}>
+              
+              {/* Превью документа */}
               <div className={classes.image_wrapper}>
                 <span className={classes.badge}>{item.badge}</span>
-                <img src={item.imageUrl} alt={item.title} />
-
-                <div className={classes.image_content}>
-                  <span className={classes.code}>{item.code}</span>
-                  <h3 className={classes.title}>{item.title}</h3>
-                </div>
+                <img src={item.imageUrl} alt={item.title} className={classes.doc_img} />
               </div>
 
-              <div className={classes.footer}>
-                <div className={classes.meta}>
-                  <span className={classes.issuer}>{item.issuer}</span>
-                  <span className={classes.valid}>{item.validUntil}</span>
+              {/* Текстовый контент карточки */}
+              <div className={classes.card_body}>
+                <span className={classes.code}>{item.code}</span>
+                <h3 className={classes.title}>{item.title}</h3>
+
+                <div className={classes.footer}>
+                  <div className={classes.meta}>
+                    <span className={classes.issuer}>{item.issuer}</span>
+                    <span className={classes.valid}>{item.validUntil}</span>
+                  </div>
+                  <span className={classes.arrow}>↗</span>
                 </div>
-                <span className={classes.arrow}>↗</span>
               </div>
             </button>
           ))}
         </div>
 
+        {/* Модальное окно */}
         {selectedDoc && (
           <div className={classes.modal_backdrop} onClick={() => setSelectedDoc(null)}>
             <button
@@ -58,7 +63,7 @@ export const DocumentsSection = () => {
               onClick={() => setSelectedDoc(null)}>
               ✕
             </button>
-            <div className={classes.modal_box} onClick={(e) => e.stopPropagation}>
+            <div className={classes.modal_box} onClick={(e) => e.stopPropagation()}>
               <img
                 src={selectedDoc.imageUrl}
                 alt={selectedDoc.title}
