@@ -46,7 +46,7 @@ export const UI_TRANSLATIONS: Record<LangKey, Record<string, string>> = {
       'От плотины Рогунской ГЭС и международных аэропортов до высоковольтных ЛЭП — свыше 1000 реализованных проектов по всей стране',
     'home_projects.all_link': 'Все проекты',
     'home_services.subtitle': 'НАПРАВЛЕНИЯ',
-    'home_services.title': 'Шесть специализированных дисциплин',
+    'home_services.title': 'Семь специализированных дисциплин',
     'home_services.description':
       'Геология, геодезия, гидрогеология, сейсмология, экология и аккредитованная лаборатория — полный цикл изысканий по ГОСТ и ISO.',
     'home_services.all_link': 'Все услуги',
@@ -174,7 +174,7 @@ export const UI_TRANSLATIONS: Record<LangKey, Record<string, string>> = {
       'Аз банди НОБ-и Роғун ва фурудгоҳҳои байналмилалӣ то хатҳои интиқоли барқи баландшиддат — беш аз 1000 лоиҳаи иҷрошуда дар саросари кишвар',
     'home_projects.all_link': 'Ҳамаи лоиҳаҳо',
     'home_services.subtitle': 'САМТҲО',
-    'home_services.title': 'Шаш соҳаи тахассусӣ',
+    'home_services.title': 'Ҳафт соҳаи тахассусӣ',
     'home_services.description':
       'Геология, геодезия, гидрогеология, сейсмология, экология ва лабораторияи эътирофшуда — сикли пурраи таҳқиқот мувофиқи ГОСТ ва ISO.',
     'home_services.all_link': 'Ҳамаи хизматрасониҳо',
@@ -301,7 +301,7 @@ export const UI_TRANSLATIONS: Record<LangKey, Record<string, string>> = {
       'From the Rogun HPP dam and international airports to high-voltage power lines — over 1000 completed projects nationwide',
     'home_projects.all_link': 'All projects',
     'home_services.subtitle': 'DIRECTIONS',
-    'home_services.title': 'Six specialized disciplines',
+    'home_services.title': 'Seven specialized disciplines',
     'home_services.description':
       'Geology, geodesy, hydrogeology, seismology, ecology, and accredited laboratory — full survey cycle according to GOST and ISO.',
     'home_services.all_link': 'All services',

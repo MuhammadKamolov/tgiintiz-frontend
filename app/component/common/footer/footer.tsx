@@ -70,6 +70,11 @@ const Footer = () => {
                   {t('footer.licenses', lang)}
                 </Link>
               </li>
+              <li>
+                <Link to={PagePaths.Vacancies} className={classes.nav_link}>
+                  {t('nav.vacancies', lang)}
+                </Link>
+              </li>              
             </ul>
           </div>
 
