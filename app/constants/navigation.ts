@@ -6,4 +6,5 @@ export enum PagePaths {
   ProjectDetail = '/projects/:slug',
   About = '/about',
   Contacts = '/contacts',
+  Vacancies = '/vacancy',
 }

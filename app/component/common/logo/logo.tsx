@@ -10,7 +10,7 @@ import { t } from '~/constants/translations';
 import { useLang } from '~/context/language-context';
 
 const Logo: FC<CommonProps> = ({ className, style }) => {
-  const {lang} = useLang();
+  const { lang } = useLang();
   return (
     <Link to={PagePaths.Home} className={classNames(classes.logo, className)} style={style}>
       <svg
@@ -40,7 +40,8 @@ const Logo: FC<CommonProps> = ({ className, style }) => {
       </svg>
       <div className={classes.textBlock}>
         <span className={classes.title}>
-          ТАДЖИК<span className={classes.accent}>ГИИНТИЗ</span>
+          {t('logo.title_prefix', lang)}
+          <span className={classes.accent}>{t('logo.title_suffix', lang)}</span>
         </span>
         <span className={classes.subtitle}>{t('logo.subtitle', lang)}</span>
       </div>

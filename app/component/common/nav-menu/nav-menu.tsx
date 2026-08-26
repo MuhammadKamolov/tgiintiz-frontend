@@ -17,6 +17,7 @@ export const NavMenuDesktop = () => {
     { to: PagePaths.Projects, name: t('nav.projects', lang) },
     { to: PagePaths.About, name: t('nav.about', lang) },
     { to: PagePaths.Contacts, name: t('nav.contacts', lang) },
+    { to: PagePaths.Vacancies, name: t('nav.vacancies', lang) },
   ];
 
   return (
@@ -47,6 +48,7 @@ export const NavMenuMobile = () => {
     { to: PagePaths.Projects, name: t('nav.projects', lang) },
     { to: PagePaths.About, name: t('nav.about', lang) },
     { to: PagePaths.Contacts, name: t('nav.contacts', lang) },
+    { to: PagePaths.Vacancies, name: t('nav.vacancies', lang) },
   ];
 
   return (
