@@ -3,13 +3,15 @@ import { useSearchParams } from 'react-router';
 import Container from '~/component/common/container/container';
 import classes from './projects-catalog.module.css';
 import SectionHeader from '~/component/common/section-header/section-header';
-import PROJECT_DATA, { PROJECT_CATEGORY_TAB } from '~/constants/projects';
+import { PROJECT_CATEGORY_TAB, PROJECT_DATA } from '~/constants/projects';
 import ProjectCard from '~/component/common/project-card/project-card';
 import CategoryTabs from '~/component/common/category-tabs/category-tabs';
 import CtaSection from '~/component/common/cta-section/cta-section';
 import { PagePaths } from '~/constants/navigation';
 import { useEffect, useRef, useState } from 'react';
 import SliderControls from '~/component/common/slider-controls/slider-controls';
+import { useLang } from '~/context/language-context';
+import { t } from '~/constants/translations';
 
 const ProjectsCatalog = () => {
   const [searchParams] = useSearchParams();
@@ -17,6 +19,7 @@ const ProjectsCatalog = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isPrevDisabled, setIsPrevDisabled] = useState(true);
   const [isNextDisabled, setIsNextDisabled] = useState(false);
+  const { lang } = useLang();
 
   const filteredProjects =
     currentCategory === 'all'
@@ -68,9 +71,9 @@ const ProjectsCatalog = () => {
       <Container>
         <SectionHeader
           titleAs="h2"
-          subTitle="Портфолио · 7 ключевых направлений"
-          title="Стратегические объекты Республики Таджикистан"
-          description="От плотины Рогунской ГЭС и международных аэропортов до высоковольтных ЛЭП и посольских комплексов — полувековой опыт инженерных изысканий для объектов высшей категории сложности.">
+          subTitle={t('projects_catalog.subtitle', lang)}
+          title={t('projects_catalog.title', lang)}
+          description={t('projects_catalog.description', lang)}>
           <CategoryTabs tabs={PROJECT_CATEGORY_TAB} />
         </SectionHeader>
 
@@ -95,9 +98,9 @@ const ProjectsCatalog = () => {
         </div>
       </Container>
       <CtaSection
-        title="Полный архив — более 1000 объектов"
-        description="Запросите расширенное портфолио по интересующему типу сооружений и региону."
-        ctaCopy="Запросить портфолио "
+        title={t('projects_catalog.cta_title', lang)}
+        description={t('projects_catalog.cta_description', lang)}
+        ctaCopy={t('projects_catalog.cta_btn', lang)}
         ctaUrl={PagePaths.Contacts}
       />
     </section>

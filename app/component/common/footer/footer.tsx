@@ -4,8 +4,11 @@ import Logo from '~/component/common/logo/logo';
 import { PagePaths } from '~/constants/navigation';
 import classes from './footer.module.css';
 import { SERVICE_CATEGORY_TAB } from '~/constants/services';
+import { getLocalized, t } from '~/constants/translations';
+import { useLang } from '~/context/language-context';
 
 const Footer = () => {
+  const { lang } = useLang();
   return (
     <footer className={classes.footer}>
       <Container>
@@ -13,8 +16,7 @@ const Footer = () => {
           <div className={classes.brand_col}>
             <Logo />
             <p className={classes.brand_desc}>
-              Государственный инженерно-геологический и изыскательский институт. Точные изыскания
-              для объектов любой сложности в Таджикистане.
+              {t('footer.description', lang)}
             </p>
             <div className={classes.cert_badge}>
               <svg
@@ -26,19 +28,19 @@ const Footer = () => {
                 strokeWidth="2">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               </svg>
-              <span>ISO/IEC 17025 · ГОССТАНДАРТ РТ</span>
+              <span>{t('footer.standards', lang)}</span>
             </div>
           </div>
 
           <div>
-            <h4 className={classes.col_title}>Услуги</h4>
+            <h4 className={classes.col_title}>{t('nav.services', lang)}</h4>
             <ul className={classes.nav_list}>
               {SERVICE_CATEGORY_TAB.filter((tab) => tab.value !== 'all').map((tab) => (
                 <li key={tab.id}>
                   <Link
                     to={`${PagePaths.Services}?category=${tab.value}`}
                     className={classes.nav_link}>
-                    {tab.label}
+                    {getLocalized(tab.label, lang)}
                   </Link>
                 </li>
               ))}
@@ -46,33 +48,33 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className={classes.col_title}>Институт</h4>
+            <h4 className={classes.col_title}>{t('footer.col_institute', lang)}</h4>
             <ul className={classes.nav_list}>
               <li>
                 <Link to={PagePaths.About} className={classes.nav_link}>
-                  О нас
+                 {t('footer.about', lang)}
                 </Link>
               </li>
               <li>
                 <Link to={PagePaths.Projects} className={classes.nav_link}>
-                  Проекты
+                  {t('nav.projects', lang)}
                 </Link>
               </li>
               <li>
                 <Link to={PagePaths.Contacts} className={classes.nav_link}>
-                  Контакты
+                  {t('nav.contacts', lang)}
                 </Link>
               </li>
               <li>
                 <Link to={PagePaths.About} className={classes.nav_link}>
-                  Лицензии
+                  {t('footer.licenses', lang)}
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className={classes.col_title}>Контакты</h4>
+            <h4 className={classes.col_title}>{t('nav.contacts', lang)}</h4>
             <ul className={classes.contact_list}>
               <li className={classes.contact_item}>
                 <svg
@@ -84,7 +86,7 @@ const Footer = () => {
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                   <circle cx="12" cy="10" r="3" />
                 </svg>
-                <span>734025, г. Душанбе, ул. Н. Хувайдуллоева, 2/1</span>
+                <span>{t('footer.address', lang)}</span>
               </li>
               <li className={classes.contact_item}>
                 <svg

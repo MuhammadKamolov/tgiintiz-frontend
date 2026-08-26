@@ -5,36 +5,25 @@ import BurgerButton from '../burger-button/burger-button';
 import { useState } from 'react';
 import classNames from 'classnames';
 import classes from './nav-menu.module.css';
-
-const navLinks = [
-  {
-    to: PagePaths.Home,
-    name: 'Главная',
-  },
-  {
-    to: PagePaths.Services,
-    name: 'Услуги',
-  },
-  {
-    to: PagePaths.Projects,
-    name: 'Проекты',
-  },
-  {
-    to: PagePaths.About,
-    name: 'О институте',
-  },
-  {
-    to: PagePaths.Contacts,
-    name: 'Контакты',
-  },
-];
+import { useLang } from '~/context/language-context';
+import { t } from '~/constants/translations';
 
 export const NavMenuDesktop = () => {
+  const { lang } = useLang();
+
+  const navLinks = [
+    { to: PagePaths.Home, name: t('nav.home', lang) },
+    { to: PagePaths.Services, name: t('nav.services', lang) },
+    { to: PagePaths.Projects, name: t('nav.projects', lang) },
+    { to: PagePaths.About, name: t('nav.about', lang) },
+    { to: PagePaths.Contacts, name: t('nav.contacts', lang) },
+  ];
+
   return (
     <nav className={classes.nav}>
       {navLinks.map((navLink) => (
         <NavLink
-          key={navLink.name}
+          key={navLink.to}
           to={navLink.to}
           className={({ isActive }) => classNames(classes.nav_btn, { [classes.active]: isActive })}>
           {navLink.name}
@@ -46,10 +35,19 @@ export const NavMenuDesktop = () => {
 
 export const NavMenuMobile = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { lang } = useLang();
 
   function toggleMenu() {
     setIsMenuOpen((prev) => !prev);
   }
+
+  const navLinks = [
+    { to: PagePaths.Home, name: t('nav.home', lang) },
+    { to: PagePaths.Services, name: t('nav.services', lang) },
+    { to: PagePaths.Projects, name: t('nav.projects', lang) },
+    { to: PagePaths.About, name: t('nav.about', lang) },
+    { to: PagePaths.Contacts, name: t('nav.contacts', lang) },
+  ];
 
   return (
     <>

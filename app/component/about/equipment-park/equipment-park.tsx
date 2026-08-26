@@ -2,17 +2,20 @@ import Container from '~/component/common/container/container';
 import classes from './equipment-park.module.css';
 import SectionHeader from '~/component/common/section-header/section-header';
 import { EQUIPMENT_DATA } from '~/constants/about';
+import { useLang } from '~/context/language-context';
+import { t, getLocalized } from '~/constants/translations';
 
 export const EquipmentPark = () => {
+  const { lang } = useLang();
   return (
     <section className={classes.section}>
       <Container>
         <div className={classes.layout}>
           <SectionHeader
             titleAs="h2"
-            subTitle="ТЕХНИЧЕСКАЯ БАЗА"
-            title="Парк оборудования"
-            description="Современное оборудование ведущих мировых производителей позволяет выполнять изыскания любой сложности с гарантированной точностью."
+            subTitle={t('about_equipment.subtitle', lang)}
+            title={t('about_equipment.title', lang)}
+            description={t('about_equipment.description', lang)}
           />
         </div>
         <div className={classes.grid}>
@@ -38,8 +41,8 @@ export const EquipmentPark = () => {
                 <path d="m6.34 17.66-1.41 1.41" />
                 <path d="m19.07 4.93-1.41 1.41" />
               </svg>{' '}
-              <span className={classes.count}>{item.count}</span>
-              <p className={classes.label}>{item.label}</p>
+              <span className={classes.count}>{getLocalized(item.count, lang)}</span>
+              <p className={classes.label}>{getLocalized(item.label, lang)}</p>
             </div>
           ))}
         </div>

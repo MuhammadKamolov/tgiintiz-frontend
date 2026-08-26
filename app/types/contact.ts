@@ -1,9 +1,16 @@
+import type { LocalizedText } from '~/constants/translations';
+
 export type DepartmentContact = {
   id: number;
-  title: string;
-  position: string;
-  head: string;
+  title: LocalizedText;
+  position: LocalizedText;
+  head: LocalizedText;
   phone: string;
   email: string;
-  schedule: string;
+  schedule: LocalizedText;
+};
+
+export type RequisiteItem = {
+  label: LocalizedText;
+  value: LocalizedText;
 };

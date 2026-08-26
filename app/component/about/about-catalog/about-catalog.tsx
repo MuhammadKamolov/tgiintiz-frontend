@@ -7,8 +7,11 @@ import HistoryTimeline from '../history-timeline/history-timeline';
 import EquipmentPark from '../equipment-park/equipment-park';
 import SpecialistsSection from '../specialists-section/specialists-section';
 import DocumentsSection from '../documents-section/documents-section';
+import { useLang } from '~/context/language-context';
+import { t } from '~/constants/translations';
 
 const AboutCatalog = () => {
+  const { lang } = useLang();
   return (
     <>
       <section className={classes.section}>
@@ -16,9 +19,10 @@ const AboutCatalog = () => {
           <SectionHeader
             className={classes.hero_header}
             titleAs="h1"
-            subTitle="ОБ ИНСТИТУТЕ · С 1972 ГОДА"
-            title="Главный научно-изыскательский центр Таджикистана"
-            description="Более 50 лет обеспечиваем нормативную точность геологических, геодезических и гидрогеологических изысканий для стратегических сооружений республики."></SectionHeader>
+            subTitle={t('about_catalog.subtitle', lang)}
+            title={t('about_catalog.title', lang)}
+            description={t('about_catalog.description', lang)}
+          />
         </Container>
       </section>
       <HistoryTimeline />
@@ -28,8 +32,8 @@ const AboutCatalog = () => {
 
       <CtaSection
         className={classes.section_blue}
-        title="Готовы начать проект с проверенным подрядчиком?"
-        ctaCopy="Связаться с институтом"
+        title={t('about_catalog.cta_title', lang)}
+        ctaCopy={t('about_catalog.cta_copy', lang)}
         ctaUrl={PagePaths.Contacts}
       />
     </>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import classes from './lang-switcher.module.css';
 import classNames from 'classnames';
+import { useLang } from '~/context/language-context';
 
 type LangKey = 'ru' | 'en' | 'tj';
 
@@ -12,10 +13,10 @@ const langData: Record<LangKey, string> = {
 
 const LangSwitcher = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [currentLang, setCurrentLang] = useState<LangKey>('ru');
+  const { lang, setLang } = useLang();
 
   const langKeyList = Object.keys(langData) as LangKey[];
-  const filteredLang = langKeyList.filter((key) => key !== currentLang);
+  const filteredLang = langKeyList.filter((key) => key !== lang);
 
   function toggleDropDown() {
     setIsOpen((prev) => !prev);
@@ -25,15 +26,15 @@ const LangSwitcher = () => {
     setIsOpen(false);
   }
 
-  function selectLang(lang: LangKey) {
-    setCurrentLang(lang);
+  function selectLang(newLang: LangKey) {
+    setLang(newLang);
     closeDropDown();
   }
 
   return (
     <div className={classes.lang_wrapper}>
       <button type="button" onClick={toggleDropDown} className={classes.curr_lang}>
-        {langData[currentLang]}
+        {langData[lang]}
       </button>
       <div className={classNames(classes.list, { [classes.opened]: isOpen })}>
         {filteredLang.map((lang) => (

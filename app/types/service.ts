@@ -1,3 +1,5 @@
+import type { LocalizedText } from "~/constants/translations";
+
 export type ServiceCategory =
   | 'all'
   | 'geology'
@@ -9,35 +11,35 @@ export type ServiceCategory =
   | 'hydrometeorology';
 
 export type ServiceCategoryTab = {
-  id: string;
-  label: string;
+  id: number;
+  label: LocalizedText;
   value: ServiceCategory;
 };
 
 export type NormativeItem = {
   code: string;
-  title: string;
+  title: LocalizedText;
 };
 
 export type EquipmentDetail = {
-  name: string;
-  spec: string;
+  name: LocalizedText;
+  spec: LocalizedText;
 };
 
 export type WorkflowStep = {
   step: string;
-  title: string;
-  description: string;
+  title: LocalizedText;
+  description: LocalizedText;
 };
 
 export type ServiceItem = {
   id: number;
   number: string;
   category: ServiceCategory;
-  categoryLabel: string;
-  title: string;
-  description: string;
-  fullDescription?: string;
+  categoryLabel: LocalizedText;
+  title: LocalizedText;
+  description: LocalizedText;
+  fullDescription?: LocalizedText;
   imageUrl: string;
   normativeBase?: NormativeItem[];
   equipment?: EquipmentDetail[];

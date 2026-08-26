@@ -11,6 +11,8 @@ import CtaSection from '~/component/common/cta-section/cta-section';
 import { PagePaths } from '~/constants/navigation';
 import { useEffect, useRef, useState } from 'react';
 import SliderControls from '~/component/common/slider-controls/slider-controls';
+import { useLang } from '~/context/language-context';
+import { t } from '~/constants/translations';
 
 const ServiceCatalog = () => {
   const [searchParams] = useSearchParams();
@@ -19,6 +21,7 @@ const ServiceCatalog = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isPrevDisabled, setIsPrevDisabled] = useState(true);
   const [isNextDisabled, setIsNextDisabled] = useState(false);
+  const { lang } = useLang();
 
   const filteredServices =
     currentCategory === 'all'
@@ -70,9 +73,9 @@ const ServiceCatalog = () => {
       <Container>
         <SectionHeader
           titleAs="h2"
-          subTitle="Услуги · 7 ключевых направлений изысканий"
-          title="Комплексный цикл инженерных изысканий"
-          description="От глубокого бурения до 600 м и сейсмического микрорайонирования до испытаний на прессах Tecnotest — полный спектр изысканий по государственным и международным стандартам.">
+          subTitle={t('services_catalog.subtitle', lang)}
+          title={t('services_catalog.title', lang)}
+          description={t('services_catalog.description', lang)}>
           <CategoryTabs tabs={SERVICE_CATEGORY_TAB} />
         </SectionHeader>
 
@@ -96,9 +99,9 @@ const ServiceCatalog = () => {
         </div>
       </Container>
       <CtaSection
-        title="Не определились с объёмом изысканий?"
-        description="Инженеры института подберут оптимальный комплекс работ под ваш объект и этап проектирования."
-        ctaCopy="Получить ТЗ"
+        title={t('services_catalog.cta_title', lang)}
+        description={t('services_catalog.cta_description', lang)}
+        ctaCopy={t('services_catalog.cta_btn', lang)}
         ctaUrl={PagePaths.Contacts}
       />
     </section>

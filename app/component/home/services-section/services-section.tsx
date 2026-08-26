@@ -7,13 +7,15 @@ import SectionHeader from '~/component/common/section-header/section-header';
 import SliderControls from '~/component/common/slider-controls/slider-controls';
 import { PagePaths } from '~/constants/navigation';
 import { SERVICES_DATA } from '~/constants/services';
-
 import classes from './services-section.module.css';
+import { useLang } from '~/context/language-context';
+import { t } from '~/constants/translations';
 
 const ServicesSection = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isPrevDisabled, setIsPrevDisabled] = useState(true);
   const [isNextDisabled, setIsNextDisabled] = useState(false);
+  const { lang } = useLang();
 
   function handleScroll() {
     if (!containerRef.current) {
@@ -60,11 +62,11 @@ const ServicesSection = () => {
       <Container>
         <SectionHeader
           titleAs="h2"
-          subTitle="НАПРАВЛЕНИЯ"
-          title="Шесть специализированных дисциплин"
-          description="Геология, геодезия, гидрогеология, сейсмология, экология и аккредитованная лаборатория — полный цикл изысканий по ГОСТ и ISO.">
+          subTitle={t('home_services.subtitle', lang)}
+          title={t('home_services.title', lang)}
+          description={t('home_services.description', lang)}>
           <Link to={PagePaths.Services} className={classes.all_services_link}>
-            Все услуги <span className={classes.arrow}>↗</span>
+            {t('home_services.all_link', lang)} <span className={classes.arrow}>↗</span>
           </Link>
         </SectionHeader>
 

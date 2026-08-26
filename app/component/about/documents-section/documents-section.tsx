@@ -4,24 +4,21 @@ import SectionHeader from '~/component/common/section-header/section-header';
 import { DOCUMENTS_DATA } from '~/constants/about';
 import { useState } from 'react';
 import type { DocumentItem } from '~/types/about';
+import { useLang } from '~/context/language-context';
+import { t, getLocalized } from '~/constants/translations';
 
 export const DocumentsSection = () => {
   const [selectedDoc, setSelectedDoc] = useState<DocumentItem | null>(null);
+  const { lang } = useLang();
 
   return (
     <section className={classes.section}>
       <Container>
         <SectionHeader
           titleAs="h2"
-          subTitle="ДОКУМЕНТЫ"
-          title="Лицензии и сертификаты"
-          description={
-            <>
-              Действующие государственные лицензии и аккредитации.
-              <br />
-              Нажмите, чтобы увеличить.
-            </>
-          }
+          subTitle={t('about_docs.subtitle', lang)}
+          title={t('about_docs.title', lang)}
+          description={t('about_docs.description', lang)}
         />
         <div className={classes.grid}>
           {DOCUMENTS_DATA.map((item) => (
@@ -30,22 +27,23 @@ export const DocumentsSection = () => {
               key={item.id}
               className={classes.card}
               onClick={() => setSelectedDoc(item)}>
-              
-              {/* Превью документа */}
               <div className={classes.image_wrapper}>
-                <span className={classes.badge}>{item.badge}</span>
-                <img src={item.imageUrl} alt={item.title} className={classes.doc_img} />
+                <span className={classes.badge}>{getLocalized(item.badge, lang)}</span>
+                <img
+                  src={item.imageUrl}
+                  alt={getLocalized(item.title, lang)}
+                  className={classes.doc_img}
+                />
               </div>
 
-              {/* Текстовый контент карточки */}
               <div className={classes.card_body}>
-                <span className={classes.code}>{item.code}</span>
-                <h3 className={classes.title}>{item.title}</h3>
+                <span className={classes.code}>{getLocalized(item.code, lang)}</span>
+                <h3 className={classes.title}>{getLocalized(item.title, lang)}</h3>
 
                 <div className={classes.footer}>
                   <div className={classes.meta}>
-                    <span className={classes.issuer}>{item.issuer}</span>
-                    <span className={classes.valid}>{item.validUntil}</span>
+                    <span className={classes.issuer}>{getLocalized(item.issuer, lang)}</span>
+                    <span className={classes.valid}>{getLocalized(item.validUntil, lang)}</span>
                   </div>
                   <span className={classes.arrow}>↗</span>
                 </div>
@@ -54,7 +52,6 @@ export const DocumentsSection = () => {
           ))}
         </div>
 
-        {/* Модальное окно */}
         {selectedDoc && (
           <div className={classes.modal_backdrop} onClick={() => setSelectedDoc(null)}>
             <button
@@ -66,22 +63,22 @@ export const DocumentsSection = () => {
             <div className={classes.modal_box} onClick={(e) => e.stopPropagation()}>
               <img
                 src={selectedDoc.imageUrl}
-                alt={selectedDoc.title}
+                alt={getLocalized(selectedDoc.title, lang)}
                 className={classes.modal_img}
               />
               <div className={classes.modal_info}>
-                <span className={classes.modal_badge}>{selectedDoc.badge}</span>
-                <h3 className={classes.modal_title}>{selectedDoc.title}</h3>
+                <span className={classes.modal_badge}>{getLocalized(selectedDoc.badge, lang)}</span>
+                <h3 className={classes.modal_title}>{getLocalized(selectedDoc.title, lang)}</h3>
 
                 <div className={classes.modal_meta_grid}>
                   {[
-                    { label: 'Орган:', value: selectedDoc.issuer },
-                    { label: 'Номер:', value: selectedDoc.code },
-                    { label: 'Действует до:', value: selectedDoc.validUntil },
+                    { label: t('about_docs.modal_issuer', lang), value: selectedDoc.issuer },
+                    { label: t('about_docs.modal_code', lang), value: selectedDoc.code },
+                    { label: t('about_docs.modal_valid', lang), value: selectedDoc.validUntil },
                   ].map((item) => (
                     <div key={item.label} className={classes.modal_meta_item}>
-                      <span className={classes.modal_label}>{item.label}</span>
-                      <span className={classes.modal_value}>{item.value}</span>
+                      <span className={classes.modal_label}>{getLocalized(item.label, lang)}</span>
+                      <span className={classes.modal_value}>{getLocalized(item.value, lang)}</span>
                     </div>
                   ))}
                 </div>

@@ -1,12 +1,15 @@
 import classes from './stats.module.css';
-
-const heroStats = [
-  { value: '50+', tag: 'с 1972 года', label: 'лет опыта изысканий' },
-  { value: '1000+', tag: 'по всей стране', label: 'обследованных объектов' },
-  { value: '100%', tag: 'без замечаний', label: 'экспертиз пройдено' },
-];
+import { useLang } from '~/context/language-context';
+import { t } from '~/constants/translations';
 
 const Stats = () => {
+  const { lang } = useLang();
+
+  const heroStats = [
+    { value: '50+', tag: t('stats.exp_tag', lang), label: t('stats.exp_label', lang) },
+    { value: '1000+', tag: t('stats.objects_tag', lang), label: t('stats.objects_label', lang) },
+    { value: '100%', tag: t('stats.expertise_tag', lang), label: t('stats.expertise_label', lang) },
+  ];
   return (
     <div className={classes.stats_wrapper}>
       {heroStats.map((stat) => (

@@ -2,28 +2,31 @@ import Container from '~/component/common/container/container';
 import classes from './contact-catalog.module.css';
 import SectionHeader from '~/component/common/section-header/section-header';
 import { DEPARTMENTS_DATA, REQUISITES_DATA } from '~/constants/contacts';
+import { useLang } from '~/context/language-context';
+import { t, getLocalized } from '~/constants/translations';
 
 const ContactsCatalog = () => {
+  const { lang } = useLang();
   return (
     <div className={classes.section}>
       <Container>
         <SectionHeader
           titleAs="h2"
-          subTitle="КОНТАКТЫ И РЕКВИЗИТЫ"
-          title="Связь с институтом и отдельными службами"
+          subTitle={t('contacts.subtitle', lang)}
+          title={t('contacts.title', lang)}
           className={classes.contact}
         />
         <div className={classes.header_badges}>
           <div className={classes.info_badge}>
-            <span className={classes.badge_label}>Центральный офис</span>
-            <span className={classes.badge_value}>г. Душанбе, ул. Н. Хувайдуллоева, 2/1</span>
+            <span className={classes.badge_label}>{t('contacts.office_label', lang)}</span>
+            <span className={classes.badge_value}>{t('contacts.office_value', lang)}</span>
           </div>
           <div className={classes.info_badge}>
-            <span className={classes.badge_label}>График работы</span>
-            <span className={classes.badge_value}>Пн–Пт: 08:00 – 17:00</span>
+            <span className={classes.badge_label}>{t('contacts.schedule_label', lang)}</span>
+            <span className={classes.badge_value}>{t('contacts.schedule_value', lang)}</span>
           </div>
           <div className={classes.info_badge}>
-            <span className={classes.badge_label}>Единый E-mail</span>
+            <span className={classes.badge_label}>{t('contacts.email_label', lang)}</span>
             <a href="mailto:info@giintiz.tj" className={classes.badge_link}>
               info@giintiz.tj
             </a>
@@ -33,9 +36,9 @@ const ContactsCatalog = () => {
           {DEPARTMENTS_DATA.map((item) => (
             <div className={classes.dept_card} key={item.id}>
               <div className={classes.dept_header}>
-                <h3 className={classes.dept_title}>{item.title}</h3>
-                <span className={classes.dept_position}>{item.position}</span>
-                <p className={classes.dept_head}>{item.head}</p>
+                <h3 className={classes.dept_title}>{getLocalized(item.title, lang)}</h3>
+                <span className={classes.dept_position}>{getLocalized(item.position, lang)}</span>
+                <p className={classes.dept_head}>{getLocalized(item.head, lang)}</p>
               </div>
 
               <ul className={classes.contact_list}>
@@ -81,7 +84,7 @@ const ContactsCatalog = () => {
                     <circle cx="12" cy="12" r="10" />
                     <polyline points="12 6 12 12 16 14" />
                   </svg>
-                  <span>{item.schedule}</span>
+                  <span>{getLocalized(item.schedule, lang)}</span>
                 </li>
               </ul>
             </div>
@@ -92,7 +95,7 @@ const ContactsCatalog = () => {
           <div className={classes.map_box}>
             <iframe
               src="https://yandex.ru/map-widget/v1/?ll=68.771581%2C38.578820&z=16&pt=68.771581,38.578820,pm2rdm"
-              title="Институт ТаджикГИИНТИЗ на карте"
+              title={t('contacts.map_title', lang)}
               width="100%"
               height="100%"
               frameBorder="0"
@@ -101,15 +104,15 @@ const ContactsCatalog = () => {
           </div>
           <div className={classes.requisites_card}>
             <div className={classes.requisites_header}>
-              <span className={classes.requisites_tag}>Юридические данные</span>
-              <h3 className={classes.requisites_title}>Реквизиты организации</h3>
+              <span className={classes.requisites_tag}>{t('contacts.legal_tag', lang)}</span>
+              <h3 className={classes.requisites_title}>{t('contacts.legal_title', lang)}</h3>
             </div>
 
             <div className={classes.req_list}>
               {REQUISITES_DATA.map((item, index) => (
                 <div className={classes.req_row} key={index}>
-                  <span className={classes.req_label}>{item.label}</span>
-                  <span className={classes.req_value}>{item.value}</span>
+                  <span className={classes.req_label}>{getLocalized(item.label, lang)}</span>
+                  <span className={classes.req_value}>{getLocalized(item.value, lang)}</span>
                 </div>
               ))}
             </div>

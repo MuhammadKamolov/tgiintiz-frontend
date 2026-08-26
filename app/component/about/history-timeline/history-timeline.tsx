@@ -2,15 +2,23 @@ import classes from './history-timeline.module.css';
 import { TIMELINE_DATA } from '~/constants/about';
 import Container from '~/component/common/container/container';
 import SectionHeader from '~/component/common/section-header/section-header';
+import { useLang } from '~/context/language-context';
+import { t, getLocalized } from '~/constants/translations';
 
 export const HistoryTimeline = () => {
+  const { lang } = useLang();
+
   return (
     <section className={classes.section}>
       <Container>
-        <SectionHeader titleAs="h2" subTitle="История" title="Хронология развития" />
+        <SectionHeader
+          titleAs="h2"
+          subTitle={t('about_history.subtitle', lang)}
+          title={t('about_history.title', lang)}
+        />
         <div className={classes.timeline_grid}>
-          {TIMELINE_DATA.map((item) => (
-            <div className={classes.timeline_item} key={item.title}>
+          {TIMELINE_DATA.map((item, index) => (
+            <div className={classes.timeline_item} key={index}>
               <span className={classes.year_tag}>
                 <svg
                   className={classes.calendar_icon}
@@ -28,8 +36,8 @@ export const HistoryTimeline = () => {
                 </svg>
                 <span>{item.year}</span>
               </span>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
+              <h3>{getLocalized(item.title, lang)}</h3>
+              <p>{getLocalized(item.description, lang)}</p>
             </div>
           ))}
         </div>

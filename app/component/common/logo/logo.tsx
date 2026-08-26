@@ -6,8 +6,11 @@ import { Link } from 'react-router';
 import { PagePaths } from '~/constants/navigation';
 import classNames from 'classnames';
 import classes from './logo.module.css';
+import { t } from '~/constants/translations';
+import { useLang } from '~/context/language-context';
 
 const Logo: FC<CommonProps> = ({ className, style }) => {
+  const {lang} = useLang();
   return (
     <Link to={PagePaths.Home} className={classNames(classes.logo, className)} style={style}>
       <svg
@@ -39,7 +42,7 @@ const Logo: FC<CommonProps> = ({ className, style }) => {
         <span className={classes.title}>
           ТАДЖИК<span className={classes.accent}>ГИИНТИЗ</span>
         </span>
-        <span className={classes.subtitle}>Инженерные изыскания</span>
+        <span className={classes.subtitle}>{t('logo.subtitle', lang)}</span>
       </div>
     </Link>
   );

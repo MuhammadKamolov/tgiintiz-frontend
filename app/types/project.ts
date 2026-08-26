@@ -1,34 +1,36 @@
+import type { LocalizedText } from "~/constants/translations";
+
 export type ProjectCategory =
   'all' | 'roads' | 'bridges' | 'buildings' | 'industry' | 'energy' | 'mining' | 'water';
 export type ProjectStatus = 'completed' | 'in_progress';
 
 export type ProjectCategoryTab = {
   id: number;
-  label: string;
+  label: LocalizedText;
   value: ProjectCategory;
 };
 
 export type GeologicalLayer = {
   id: number;
-  layer: string;
+  layer: LocalizedText;
   depth: string;
-  soilType: string;
+  soilType: LocalizedText;
 };
 
 export type ProjectItem = {
   id: number;
   slug: string;
   category: ProjectCategory;
-  categoryLabel: string;
+  categoryLabel: LocalizedText;
   year: number;
-  client: string;
-  title: string;
-  location: string;
-  fullDescription?: string;
+  client: LocalizedText;
+  title: LocalizedText;
+  location: LocalizedText;
+  fullDescription?: LocalizedText;
   imageUrl: string;
   images?: string[];
   status?: ProjectStatus;
-  statusLabel: string;
-  workScope?: string[];
+  statusLabel: LocalizedText;
+  workScope?: LocalizedText[];
   geologicalSection?: GeologicalLayer[];
 };

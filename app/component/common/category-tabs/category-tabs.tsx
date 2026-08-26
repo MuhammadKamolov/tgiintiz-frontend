@@ -3,10 +3,12 @@ import classNames from 'classnames';
 
 import classes from './category-tabs.module.css';
 import { useState } from 'react';
+import { getLocalized, type LocalizedText } from '~/constants/translations';
+import { useLang } from '~/context/language-context';
 
 export type TabItem = {
   id: number | string;
-  label: string;
+  label: LocalizedText;
   value: string;
 };
 
@@ -21,6 +23,8 @@ export const CategoryTabs = ({ tabs, paramName = 'category' }: CategoryTabsProps
 
   const activeTab = tabs.find((tab) => tab.value === currentValue) || tabs[0];
   const [isOpen, setIsOpen] = useState(false);
+
+  const { lang } = useLang();
 
   function handleTabClick(value: string) {
     if (value === 'all') {
@@ -37,7 +41,7 @@ export const CategoryTabs = ({ tabs, paramName = 'category' }: CategoryTabsProps
         className={classNames(classes.trigger_btn, {
           [classes.active_trigger]: currentValue !== 'all',
         })}>
-        <span>{activeTab.label}</span>
+        <span>{getLocalized(activeTab.label, lang)}</span>
         <svg
           className={classNames(classes.arrow, { [classes.arrow_active]: isOpen })}
           width="16"
@@ -64,7 +68,7 @@ export const CategoryTabs = ({ tabs, paramName = 'category' }: CategoryTabsProps
               handleTabClick(tab.value);
               setIsOpen(false);
             }}>
-            <span>{tab.label}</span>
+            <span>{getLocalized(tab.label, lang)}</span>
             {tab.value === currentValue && <span className={classes.check_mark}>✓</span>}
           </button>
         ))}

@@ -1,28 +1,30 @@
+import type { LocalizedText } from "~/constants/translations";
+
 export type TimelineItem = {
   year: string;
-  title: string;
-  description: string;
+  title: LocalizedText;
+  description: LocalizedText;
 };
 
 export type EquipmentItem = {
   id: number;
-  count: string;
-  label: string;
+  count: LocalizedText;
+  label: LocalizedText;
 };
 
 export type SpecialistItem = {
   id: number;
   count: number;
-  title: string;
-  category: string;
+  title: LocalizedText;
+  category: LocalizedText;
 };
 
 export type DocumentItem = {
   id: number;
-  badge: string;
-  code: string;
-  title: string;
-  issuer: string;
-  validUntil: string;
+  badge: LocalizedText;
+  code: LocalizedText;
+  title: LocalizedText;
+  issuer: LocalizedText;
+  validUntil: LocalizedText;
   imageUrl: string;
 };

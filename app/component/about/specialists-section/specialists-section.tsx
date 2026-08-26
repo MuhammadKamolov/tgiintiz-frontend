@@ -2,12 +2,20 @@ import Container from '~/component/common/container/container';
 import classes from './specialists-section.module.css';
 import SectionHeader from '~/component/common/section-header/section-header';
 import { SPECIALISTS_DATA } from '~/constants/about';
+import { useLang } from '~/context/language-context';
+import { t, getLocalized } from '~/constants/translations';
 
 export const SpecialistsSection = () => {
+  const { lang } = useLang();
+
   return (
     <section className={classes.section}>
       <Container>
-        <SectionHeader titleAs="h2" subTitle="КОМАНДА" title="Специалисты и научный потенциал" />
+        <SectionHeader
+          titleAs="h2"
+          subTitle={t('about_specialists.subtitle', lang)}
+          title={t('about_specialists.title', lang)}
+        />
         <div className={classes.grid}>
           {SPECIALISTS_DATA.map((item) => (
             <div className={classes.card} key={item.id}>
@@ -29,8 +37,8 @@ export const SpecialistsSection = () => {
                 <span className={classes.count}>{item.count}</span>
               </div>
               <div className={classes.card_content}>
-                <h3 className={classes.title}>{item.title}</h3>
-                <span className={classes.category}>{item.category}</span>
+                <h3 className={classes.title}>{getLocalized(item.title, lang)}</h3>
+                <span className={classes.category}>{getLocalized(item.category, lang)}</span>
               </div>
             </div>
           ))}
