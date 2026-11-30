@@ -1,8 +1,15 @@
-import type { LocalizedText } from "~/constants/translations";
+import type { LocalizedText } from '~/constants/translations';
+import type { LangKey } from '~/context/language-context';
 
 export type ProjectCategory =
-  'all' | 'roads' | 'bridges' | 'buildings' | 'industry' | 'energy' | 'mining' | 'water';
-export type ProjectStatus = 'completed' | 'in_progress';
+  | 'all'
+  | 'roads'
+  | 'bridges'
+  | 'buildings'
+  | 'industry'
+  | 'energy'
+  | 'mining'
+  | 'water';
 
 export type ProjectCategoryTab = {
   id: number;
@@ -10,27 +17,29 @@ export type ProjectCategoryTab = {
   value: ProjectCategory;
 };
 
-export type GeologicalLayer = {
+export interface ProjectServiceItem {
   id: number;
-  layer: LocalizedText;
-  depth: string;
-  soilType: LocalizedText;
-};
-
-export type ProjectItem = {
-  id: number;
+  lang: LangKey;
   slug: string;
-  category: ProjectCategory;
-  categoryLabel: LocalizedText;
-  year: number;
-  client: LocalizedText;
-  title: LocalizedText;
-  location: LocalizedText;
-  fullDescription?: LocalizedText;
+  title: string;
+  shortDescription: string;
   imageUrl: string;
-  images?: string[];
-  status?: ProjectStatus;
-  statusLabel: LocalizedText;
-  workScope?: LocalizedText[];
-  geologicalSection?: GeologicalLayer[];
-};
+}
+
+export interface ProjectItem {
+  id: number;
+  lang: LangKey;
+  slug: string;
+  title: string;
+  category: string;
+  categoryLabel: string;
+  location: string;
+  completedYear: number | null;
+  shortDescription: string;
+  fullDescription: string;
+  imageUrl: string;
+  images: string[];
+  client: string;
+  createdAt: string;
+  services: ProjectServiceItem[];
+}

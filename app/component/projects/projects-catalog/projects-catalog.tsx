@@ -1,59 +1,116 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 
-import Container from '~/component/common/container/container';
-import classes from './projects-catalog.module.css';
-import SectionHeader from '~/component/common/section-header/section-header';
-import { PROJECT_CATEGORY_TAB, PROJECT_DATA } from '~/constants/projects';
-import ProjectCard from '~/component/common/project-card/project-card';
 import CategoryTabs from '~/component/common/category-tabs/category-tabs';
+import Container from '~/component/common/container/container';
 import CtaSection from '~/component/common/cta-section/cta-section';
-import { PagePaths } from '~/constants/navigation';
-import { useEffect, useRef, useState } from 'react';
+import ProjectCard from '~/component/common/project-card/project-card';
+import SectionHeader from '~/component/common/section-header/section-header';
 import SliderControls from '~/component/common/slider-controls/slider-controls';
+import { PagePaths } from '~/constants/navigation';
+import { PROJECT_CATEGORY_TAB } from '~/constants/projects';
+import { getLocalized, t, type LocalizedText } from '~/constants/translations';
 import { useLang } from '~/context/language-context';
-import { t } from '~/constants/translations';
+import { getProjects } from '~/services/projects.service';
+import type { ProjectItem } from '~/types/project';
+
+import classes from './projects-catalog.module.css';
+
+const CATALOG_MESSAGES: Record<'loading' | 'empty' | 'error' | 'retry', LocalizedText> = {
+  loading: {
+    ru: 'Загрузка проектов...',
+    tj: 'Боргирии лоиҳаҳо...',
+    en: 'Loading projects...',
+  },
+  empty: {
+    ru: 'В выбранной категории пока нет объектов.',
+    tj: 'Дар ин категория ҳоло объектҳо нестанд.',
+    en: 'No projects found in this category yet.',
+  },
+  error: {
+    ru: 'Не удалось загрузить список проектов.',
+    tj: 'Рӯйхати лоиҳаҳоро бор кардан муяссар нашуд.',
+    en: 'Failed to load projects.',
+  },
+  retry: {
+    ru: 'Повторить',
+    tj: 'Такрор кардан',
+    en: 'Retry',
+  },
+};
 
 const ProjectsCatalog = () => {
   const [searchParams] = useSearchParams();
   const currentCategory = searchParams.get('category') || 'all';
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [isPrevDisabled, setIsPrevDisabled] = useState(true);
-  const [isNextDisabled, setIsNextDisabled] = useState(false);
   const { lang } = useLang();
 
-  const filteredProjects =
-    currentCategory === 'all'
-      ? PROJECT_DATA
-      : PROJECT_DATA.filter((item) => item.category === currentCategory);
+  const [projects, setProjects] = useState<ProjectItem[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
 
-  function handleScroll() {
-    if (!containerRef.current) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [isPrevDisabled, setIsPrevDisabled] = useState(true);
+  const [isNextDisabled, setIsNextDisabled] = useState(true);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setIsLoading(true);
+    setError(null);
+
+    getProjects({ lang, pageSize: 100, signal: controller.signal })
+      .then((items) => {
+        setProjects(items);
+      })
+      .catch((err: unknown) => {
+        if (controller.signal.aborted) return;
+        setError(err instanceof Error ? err.message : 'Unknown error');
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, [lang, reloadKey]);
+
+  const filteredProjects = useMemo(() => {
+    if (currentCategory === 'all') {
+      return projects;
+    }
+    return projects.filter((item) => item.category === currentCategory);
+  }, [projects, currentCategory]);
+
+  const handleScroll = useCallback(() => {
+    const el = containerRef.current;
+    if (!el) {
+      setIsPrevDisabled(true);
+      setIsNextDisabled(true);
       return;
     }
 
-    const scrollLeft = containerRef.current.scrollLeft;
-    const clientWidth = containerRef.current.clientWidth;
-    const scrollWidth = containerRef.current.scrollWidth;
+    const { scrollLeft, clientWidth, scrollWidth } = el;
+    setIsPrevDisabled(scrollLeft <= 5);
+    setIsNextDisabled(scrollLeft + clientWidth >= scrollWidth - 5);
+  }, []);
 
-    if (scrollLeft <= 5) {
-      setIsPrevDisabled(true);
-    } else {
-      setIsPrevDisabled(false);
-    }
-    if (scrollLeft + clientWidth >= scrollWidth - 5) {
-      setIsNextDisabled(true);
-    } else {
-      setIsNextDisabled(false);
-    }
-  }
+  useEffect(() => {
+    containerRef.current?.scrollTo({ left: 0, behavior: 'instant' });
+  }, [currentCategory, lang]);
 
   useEffect(() => {
     handleScroll();
-  }, []);
+    window.addEventListener('resize', handleScroll);
+    return () => window.removeEventListener('resize', handleScroll);
+  }, [filteredProjects, handleScroll]);
 
   function handleNext() {
     if (containerRef.current) {
-      containerRef.current.scrollBy({ left: containerRef.current.clientWidth, behavior: 'smooth' });
+      containerRef.current.scrollBy({
+        left: containerRef.current.clientWidth,
+        behavior: 'smooth',
+      });
     }
   }
 
@@ -77,26 +134,49 @@ const ProjectsCatalog = () => {
           <CategoryTabs tabs={PROJECT_CATEGORY_TAB} />
         </SectionHeader>
 
-        <div className={classes.slider_wrapper}>
-          <div className={classes.slider_container} ref={containerRef} onScroll={handleScroll}>
-            <ul className={classes.slider_track}>
-              {filteredProjects.map((project) => (
-                <li key={project.id} className={classes.slider_item}>
-                  <ProjectCard item={project} />
-                </li>
-              ))}
-            </ul>
-          </div>
+        {isLoading && (
+          <p role="status">{getLocalized(CATALOG_MESSAGES.loading, lang)}</p>
+        )}
 
-          <SliderControls
-            onPrev={handlePrev}
-            onNext={handleNext}
-            isPrevDisabled={isPrevDisabled}
-            isNextDisabled={isNextDisabled}
-            className={classes.nav_controls}
-          />
-        </div>
+        {!isLoading && error && (
+          <div role="alert">
+            <p>{getLocalized(CATALOG_MESSAGES.error, lang)}</p>
+            <button type="button" onClick={() => setReloadKey((prev) => prev + 1)}>
+              {getLocalized(CATALOG_MESSAGES.retry, lang)}
+            </button>
+          </div>
+        )}
+
+        {!isLoading && !error && filteredProjects.length === 0 && (
+          <p>{getLocalized(CATALOG_MESSAGES.empty, lang)}</p>
+        )}
+
+        {!isLoading && !error && filteredProjects.length > 0 && (
+          <div className={classes.slider_wrapper}>
+            <div
+              className={classes.slider_container}
+              ref={containerRef}
+              onScroll={handleScroll}>
+              <ul className={classes.slider_track}>
+                {filteredProjects.map((project) => (
+                  <li key={project.id} className={classes.slider_item}>
+                    <ProjectCard item={project} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <SliderControls
+              onPrev={handlePrev}
+              onNext={handleNext}
+              isPrevDisabled={isPrevDisabled}
+              isNextDisabled={isNextDisabled}
+              className={classes.nav_controls}
+            />
+          </div>
+        )}
       </Container>
+
       <CtaSection
         title={t('projects_catalog.cta_title', lang)}
         description={t('projects_catalog.cta_description', lang)}

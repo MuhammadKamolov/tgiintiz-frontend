@@ -1,24 +1,27 @@
 import SubTitle from '~/component/common/sub-title/sub-title';
-import classes from './work-scope.module.css';
+import { t } from '~/constants/translations';
 import { useLang } from '~/context/language-context';
-import { getLocalized, t, type LocalizedText } from '~/constants/translations';
+import type { ProjectServiceItem } from '~/types/project';
+
+import classes from './work-scope.module.css';
 
 type WorkScopeProps = {
-  items?: LocalizedText[];
+  items?: ProjectServiceItem[];
 };
 
 export const WorkScope = ({ items }: WorkScopeProps) => {
-  if (!items || items.length === 0) return null;
   const { lang } = useLang();
+
+  if (!items || items.length === 0) return null;
 
   return (
     <div className={classes.scope_block}>
       <SubTitle>{t('project.work_scope', lang) || 'ОБЪЕМ РАБОТ'}</SubTitle>
       <div className={classes.scope_grid}>
-        {items.map((text, index) => (
-          <div key={index} className={classes.grid_item}>
+        {items.map((service) => (
+          <div key={service.id} className={classes.grid_item}>
             <span className={classes.check_icon}></span>
-            <p className={classes.item_text}>{getLocalized(text, lang)}</p>
+            <p className={classes.item_text}>{service.title}</p>
           </div>
         ))}
       </div>

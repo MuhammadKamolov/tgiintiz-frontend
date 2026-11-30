@@ -11,5 +11,6 @@ export default [
     route(PagePaths.About, './routes/about.page.tsx'),
     route(PagePaths.Contacts, './routes/contact.page.tsx'),
     route(PagePaths.Vacancies, './routes/vacancy.page.tsx'),
+    route(PagePaths.Cabinet, './routes/cabinet.page.tsx'),
   ]),
 ] satisfies RouteConfig;

@@ -1,52 +1,84 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { useEffect, useRef, useState } from 'react';
 
 import Container from '~/component/common/container/container';
-import SectionHeader from '~/component/common/section-header/section-header';
 import ProjectCard from '~/component/common/project-card/project-card';
+import SectionHeader from '~/component/common/section-header/section-header';
 import SliderControls from '~/component/common/slider-controls/slider-controls';
 import { PagePaths } from '~/constants/navigation';
-import { PROJECT_DATA } from '~/constants/projects';
+import { getLocalized, t, type LocalizedText } from '~/constants/translations';
+import { useLang } from '~/context/language-context';
+import { getProjects } from '~/services/projects.service';
+import type { ProjectItem } from '~/types/project';
 
 import classes from './project-section.module.css';
-import { useLang } from '~/context/language-context';
-import { t } from '~/constants/translations';
+
+const HOME_PROJECTS_LOADING: LocalizedText = {
+  ru: 'Загрузка объектов...',
+  tj: 'Боргирии объектҳо...',
+  en: 'Loading projects...',
+};
 
 const ProjectsSection = () => {
-  const featuredProjects = PROJECT_DATA.slice(0, 4);
+  const { lang } = useLang();
+  const [featuredProjects, setFeaturedProjects] = useState<ProjectItem[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
   const containerRef = useRef<HTMLDivElement>(null);
   const [isPrevDisabled, setIsPrevDisabled] = useState(true);
-  const [isNextDisabled, setIsNextDisabled] = useState(false);
-  const { lang } = useLang();
+  const [isNextDisabled, setIsNextDisabled] = useState(true);
 
-  function handleScroll() {
-    if (!containerRef.current) {
+  useEffect(() => {
+    const controller = new AbortController();
+    setIsLoading(true);
+
+    getProjects({ lang, page: 1, pageSize: 4, signal: controller.signal })
+      .then((items) => {
+        setFeaturedProjects(items);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setFeaturedProjects([]);
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, [lang]);
+
+  const handleScroll = useCallback(() => {
+    const el = containerRef.current;
+    if (!el) {
+      setIsPrevDisabled(true);
+      setIsNextDisabled(true);
       return;
     }
 
-    const scrollLeft = containerRef.current.scrollLeft;
-    const clientWidth = containerRef.current.clientWidth;
-    const scrollWidth = containerRef.current.scrollWidth;
+    const { scrollLeft, clientWidth, scrollWidth } = el;
+    setIsPrevDisabled(scrollLeft <= 5);
+    setIsNextDisabled(scrollLeft + clientWidth >= scrollWidth - 5);
+  }, []);
 
-    if (scrollLeft <= 5) {
-      setIsPrevDisabled(true);
-    } else {
-      setIsPrevDisabled(false);
-    }
-    if (scrollLeft + clientWidth >= scrollWidth - 5) {
-      setIsNextDisabled(true);
-    } else {
-      setIsNextDisabled(false);
-    }
-  }
+  useEffect(() => {
+    containerRef.current?.scrollTo({ left: 0, behavior: 'instant' });
+  }, [lang]);
 
   useEffect(() => {
     handleScroll();
-  }, []);
+    window.addEventListener('resize', handleScroll);
+    return () => window.removeEventListener('resize', handleScroll);
+  }, [featuredProjects, handleScroll]);
 
   function handleNext() {
     if (containerRef.current) {
-      containerRef.current.scrollBy({ left: containerRef.current.clientWidth, behavior: 'smooth' });
+      containerRef.current.scrollBy({
+        left: containerRef.current.clientWidth,
+        behavior: 'smooth',
+      });
     }
   }
 
@@ -57,6 +89,10 @@ const ProjectsSection = () => {
         behavior: 'smooth',
       });
     }
+  }
+
+  if (!isLoading && featuredProjects.length === 0) {
+    return null;
   }
 
   return (
@@ -72,25 +108,32 @@ const ProjectsSection = () => {
           </Link>
         </SectionHeader>
 
-        <div className={classes.slider_wrapper}>
-          <div className={classes.slider_container} ref={containerRef} onScroll={handleScroll}>
-            <ul className={classes.slider_track}>
-              {featuredProjects.map((project) => (
-                <li key={project.id} className={classes.slider_item}>
-                  <ProjectCard item={project} />
-                </li>
-              ))}
-            </ul>
-          </div>
+        {isLoading ? (
+          <p role="status">{getLocalized(HOME_PROJECTS_LOADING, lang)}</p>
+        ) : (
+          <div className={classes.slider_wrapper}>
+            <div
+              className={classes.slider_container}
+              ref={containerRef}
+              onScroll={handleScroll}>
+              <ul className={classes.slider_track}>
+                {featuredProjects.map((project) => (
+                  <li key={project.id} className={classes.slider_item}>
+                    <ProjectCard item={project} />
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <SliderControls
-            onPrev={handlePrev}
-            onNext={handleNext}
-            isPrevDisabled={isPrevDisabled}
-            isNextDisabled={isNextDisabled}
-            className={classes.nav_controls}
-          />
-        </div>
+            <SliderControls
+              onPrev={handlePrev}
+              onNext={handleNext}
+              isPrevDisabled={isPrevDisabled}
+              isNextDisabled={isNextDisabled}
+              className={classes.nav_controls}
+            />
+          </div>
+        )}
       </Container>
     </section>
   );

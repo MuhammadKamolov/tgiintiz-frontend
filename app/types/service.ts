@@ -1,4 +1,5 @@
-import type { LocalizedText } from "~/constants/translations";
+import type { LocalizedText } from '~/constants/translations';
+import type { LangKey } from '~/context/language-context';
 
 export type ServiceCategory =
   | 'all'
@@ -18,30 +19,25 @@ export type ServiceCategoryTab = {
 
 export type NormativeItem = {
   code: string;
-  title: LocalizedText;
+  title: string;
 };
 
 export type EquipmentDetail = {
-  name: LocalizedText;
-  spec: LocalizedText;
-};
-
-export type WorkflowStep = {
-  step: string;
-  title: LocalizedText;
-  description: LocalizedText;
+  name: string;
+  spec: string;
 };
 
 export type ServiceItem = {
   id: number;
+  lang: LangKey;
+  slug: string;
   number: string;
   category: ServiceCategory;
-  categoryLabel: LocalizedText;
-  title: LocalizedText;
-  description: LocalizedText;
-  fullDescription?: LocalizedText;
+  categoryLabel: string;
+  title: string;
+  description: string;
+  fullDescription?: string;
   imageUrl: string;
   normativeBase?: NormativeItem[];
   equipment?: EquipmentDetail[];
-  workflow?: WorkflowStep[];
 };
