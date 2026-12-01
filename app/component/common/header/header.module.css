@@ -1,3 +1,13 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 80px;
+  background-color: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid #e2e8f0;
+  backdrop-filter: blur(12px);
+}
+
 .container {
   display: grid;
   height: 100%;
